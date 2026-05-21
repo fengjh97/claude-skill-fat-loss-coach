@@ -1,0 +1,412 @@
+[
+  {
+    "category": "OTS",
+    "signal": "Functional Overreaching (FOR) vs Non-Functional Overreaching (NFOR) vs Overtraining Syndrome (OTS) - performance decrement timeframe",
+    "threshold": "FOR: days-to-weeks performance dip with subsequent supercompensation after recovery. NFOR: performance decrement lasting weeks-to-months, full recovery possible but no supercompensation. OTS: performance decrement >2 months, severe psychophysiological symptoms, recovery in months.",
+    "source": "Meeusen R. et al. (2013). Prevention, diagnosis and treatment of the overtraining syndrome: Joint consensus statement of the ECSS and ACSM. European Journal of Sport Science, 13(1), 1-24.",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1080/17461391.2012.730061",
+    "quote": "The distinction between NFOR and the Overtraining Syndrome (OTS) is very difficult and will depend on the clinical outcome and exclusion diagnosis. A key characteristic of OTS is prolonged maladaptation not only of the athlete but also of several biological, neurochemical, and hormonal regulation mechanisms.",
+    "action": "downgrade",
+    "confidence": "high"
+  },
+  {
+    "category": "OTS",
+    "signal": "Profile of Mood States (POMS) inversion: vigor decreases, fatigue/depression/anger/confusion/tension increase",
+    "threshold": "Iceberg profile becomes flat or inverted. Anger, vigor and fatigue subscales showed p < 0.0001 for predicting OTS. POMS detects OTS earlier than performance decline or medical issues.",
+    "source": "Grant C. et al. Investigation of the POMS questionnaire as an indicator of OTS in endurance athletes; cited in Meeusen 2013 ECSS/ACSM consensus.",
+    "url": "https://repository.up.ac.za/bitstreams/bd91ccd9-87e9-413b-ab1d-baa1591fb4d8/download",
+    "quote": "POMS may be used to diagnose overtraining because the shape of the profile becomes inverted when an athlete overtrains. Anger, vigor and fatigue all reflected p values < 0.0001, thus showing reliability in predicting OTS.",
+    "action": "downgrade",
+    "confidence": "high"
+  },
+  {
+    "category": "OTS",
+    "signal": "Vagal-related HRV (RMSSD/HF/SD1) drop below 7-day rolling baseline",
+    "threshold": "Smallest Worthwhile Change (SWC) for resting vagal HRV ~+3%; for resting HR ~-2%. Sustained HRV drop below baseline despite reduced training load = NFOR marker. Plews et al. showed stronger NFOR correlation with HRV than RHR (r=0.88 vs 0.81).",
+    "source": "Buchheit M. (2014). Monitoring training status with HR measures: do all roads lead to Rome? Frontiers in Physiology, 5:73. Plews D.J. et al. (2013). HRV in elite triathletes - case comparison.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3936188/",
+    "quote": "Plews et al. reported a stronger trend toward non-functional overreaching for resting vagal-related HRV indices compared with resting HR (r = 0.88 vs. 0.81). SWC for resting HR ~-2%, resting vagal-related HRV indices ~+3%, post-exercise HRR ~+7%.",
+    "action": "stop_training",
+    "confidence": "high"
+  },
+  {
+    "category": "OTS",
+    "signal": "Baseline establishment - 7-day rolling average of HRV (not single-day reading)",
+    "threshold": "Collect HRV upon awakening at least 3-4 times per week; baseline = 7-day rolling mean. Single-day readings are noisy and should not trigger interventions.",
+    "source": "Plews D.J., Laursen P.B., Stanley J., Kilding A.E., Buchheit M. (2013). Training adaptation and HRV in elite endurance athletes. Sports Medicine, 43(9), 773-781.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23852425/",
+    "quote": "Endurance athletes might be advised to collect HRV upon awakening at least 3-4 times a week. The average of at least 3-4 days of HR and HRV data improves correlations with performance. 7-day moving averages combined with the SWC define the athlete's 'normal' values.",
+    "action": "continue_monitor",
+    "confidence": "high"
+  },
+  {
+    "category": "OTS",
+    "signal": "Reduced day-to-day HRV variability (i.e., HRV pinned low without normal oscillation)",
+    "threshold": "Healthy ANS = large day-to-day HRV variations in response to training load. Suppressed variability = NFOR/OTS signal even if absolute value is acceptable.",
+    "source": "Plews D.J., Laursen P.B., Kilding A.E., Buchheit M. (2012). HRV in elite triathletes - is variation in variability the key? International Journal of Sports Physiology and Performance.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22367011/",
+    "quote": "Large day-to-day variations in HRV in response to daily changes in training loads might only be possible with a balanced and reversible ANS status, and is likely indicative of positive adaptation. HRV that remains out of an athlete's normal range despite reduced training loads has been shown to be a sign of Non-Functional Overreaching.",
+    "action": "stop_training",
+    "confidence": "high"
+  },
+  {
+    "category": "OTS",
+    "signal": "Resting heart rate elevated above baseline (positive adaptation = lower RHR)",
+    "threshold": "Meta-analysis: positive adaptation = increases in vagal-related HRV and post-exercise HRR. Negative adaptation/overreaching = elevated RHR, reduced HRR. Bellenger meta-analysis confirms RHR elevation as overreaching biomarker.",
+    "source": "Bellenger C.R. et al. (2016). Monitoring Athletic Training Status Through Autonomic Heart Rate Regulation: A Systematic Review and Meta-Analysis. Sports Medicine, 46(10), 1461-1486.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26888648/",
+    "quote": "Increases in vagal-related indices of resting and post-exercise HRV, post-exercise HRR, and HR acceleration are evident when positive adaptations have occurred.",
+    "action": "downgrade",
+    "confidence": "high"
+  },
+  {
+    "category": "REDS",
+    "signal": "Low Energy Availability (LEA) below 30 kcal/kg fat-free mass per day",
+    "threshold": "EA < 30 kcal/kg FFM/day = LEA cutoff used in research and IOC consensus. Female athletes: detrimental effects on reproductive function and bone metabolism below this threshold. Note: 2023 CAT2 / recent literature distinguishes 'problematic' vs 'adaptable' LEA, but 30 kcal/kg FFM remains the operational screening threshold.",
+    "source": "Mountjoy M. et al. (2018). IOC consensus statement on relative energy deficiency in sport (RED-S): 2018 update. British Journal of Sports Medicine, 52(11), 687-697 (also IJSNEM 28:316-331).",
+    "url": "https://bjsm.bmj.com/content/52/11/687",
+    "quote": "LEA is defined when a female reaches a level of energy availability ≤ 30 kcal/kg fat free mass... When a female athlete's energy availability drops below 30 kcal/kg of fat-free mass per day, detrimental effects can occur, including perturbation of reproductive function and bone metabolism.",
+    "action": "downgrade",
+    "confidence": "high"
+  },
+  {
+    "category": "REDS",
+    "signal": "Amenorrhea: absence of 3+ consecutive menstrual cycles, or cycles >45 days (oligomenorrhea)",
+    "threshold": "Primary amenorrhea: no menarche by age 15. Secondary amenorrhea: absence of >=3 consecutive cycles. Oligomenorrhea: cycle length >45 days (some definitions: 35-90 days). Diagnostic workup for FHA initiated when cycle interval persistently exceeds 45 days OR amenorrhea >=3 months.",
+    "source": "Gordon C.M. et al. (2017). Functional Hypothalamic Amenorrhea: An Endocrine Society Clinical Practice Guideline. JCEM, 102(5), 1413-1439. Also Mountjoy 2018 IOC RED-S.",
+    "url": "https://academic.oup.com/jcem/article/102/5/1413/3077281",
+    "quote": "Diagnostic evaluation for FHA should be initiated in adolescents and women whose menstrual cycle interval persistently exceeds 45 days and/or those who present with amenorrhea for 3 months or more.",
+    "action": "see_doctor",
+    "confidence": "high"
+  },
+  {
+    "category": "REDS",
+    "signal": "Male LEA indicators: depressed total/free testosterone, reduced libido, low resting metabolic rate, poor recovery",
+    "threshold": "Primary indicator for male LEA per IOC: low free- and total testosterone. No male-specific EA threshold is fully defined, but mean EA < 30 kcal/kg FFM is treated as high RED-S risk in males. Secondary indicators: low T3, leptin, IGF-1; elevated cortisol.",
+    "source": "Mountjoy M. et al. (2018) IOC RED-S 2018 update; Logue D.M. et al. RED-S Risk Factors in Male Endurance Athletes (2021).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8294781/",
+    "quote": "Signs that a man is suffering from RED-S include lower testosterone levels, poor bone health, and a low resting metabolism... a potential consequence of low energy availability in males is reduced levels of testosterone.",
+    "action": "see_doctor",
+    "confidence": "high"
+  },
+  {
+    "category": "REDS",
+    "signal": "RED-S Clinical Assessment Tool v2 (CAT2) traffic-light: Red = high risk, no/restricted sport participation; Orange = moderate-high; Yellow = mild; Green = no/low risk",
+    "threshold": "In a study of 200+ elite athletes: 55% green, 36% yellow, 5% orange, 4% red. Red/orange/yellow showed lower T3, testosterone, and BMD vs green.",
+    "source": "Stellingwerff T. et al. (2023). Review of the scientific rationale, development and validation of the IOC RED-S Clinical Assessment Tool: V.2 (IOC REDs CAT2). British Journal of Sports Medicine, 57.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37752002/",
+    "quote": "The IOC REDs CAT2 introduces a more clinically nuanced four-level traffic-light (green, yellow, orange and red) severity/risk stratification with associated sport participation guidelines. The CAT2 identified greater prevalence of amenorrhoea and bone stress injuries and lower T3, testosterone and bone mineral density in red, orange and yellow versus green light.",
+    "action": "see_doctor",
+    "confidence": "high"
+  },
+  {
+    "category": "REDS",
+    "signal": "EDE-Q (Eating Disorder Examination Questionnaire) global score above clinical cutoff",
+    "threshold": "General community clinical cutoff: global score >= 2.8 (some literature uses 2.3 or 4.0 for severity). Gender-specific: females >2.7, males >1.68 (sensitivity 0.77, specificity 0.77 for males at 1.68).",
+    "source": "Aardoom J.J. et al. (2012); Schaefer L.M. et al. (2018) Identifying a male clinical cutoff on the EDE-Q.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6310481/",
+    "quote": "A cutoff of 2.8 on the EDE-Q has been recommended to screen for eating disorders... For males, the optimal cutoff of 1.68 yielded a sensitivity of 0.77 and specificity of 0.77.",
+    "action": "see_doctor",
+    "confidence": "medium"
+  },
+  {
+    "category": "REDS",
+    "signal": "Cold intolerance / low core body temperature / persistently cold hands and feet",
+    "threshold": "Anorexia patients run core body temperature ~0.6-2.0 degrees C below healthy controls. Caused by loss of subcutaneous insulating fat + impaired thermoregulation (failed vasoconstriction, reduced shivering/brown fat).",
+    "source": "Kostrzewa E. et al. (2023). Similarities and differences regarding acute anorexia nervosa and semi-starvation. Frontiers in Behavioral Neuroscience.",
+    "url": "https://www.frontiersin.org/journals/behavioral-neuroscience/articles/10.3389/fnbeh.2023.1243572/full",
+    "quote": "People with anorexia nervosa are mildly hypothermic, having a core body temperature significantly lower than healthy controls (approximately 0.6 degrees C - 2 degrees C lower). Patients with anorexia nervosa constantly complain of 'feeling cold' and especially of having 'cold hands'.",
+    "action": "downgrade",
+    "confidence": "high"
+  },
+  {
+    "category": "REDS",
+    "signal": "Primary RED-S laboratory markers: low BMD z-score, low estradiol/FSH/LH (females), low testosterone (males); secondary: low T3, IGF-1, leptin, ferritin",
+    "threshold": "BMD z-score < -1.0 = primary indicator. LEAF-Q score >= 8 = primary indicator (female). Low free T3, low fasting glucose, low LDL, low insulin, low leptin = secondary indicators.",
+    "source": "Mountjoy M. et al. (2018) IOC RED-S 2018 Update. BJSM 52(11):687-697.",
+    "url": "https://bjsm.bmj.com/content/52/11/687",
+    "quote": "Primary indicators of LEA include low BMD z-score <-1.0, amenorrhea, LEAF-Q score >=8 (female), low free and total testosterone (male). Secondary indicators include glucose, free-triiodothyronine, low-density lipoprotein cholesterol, insulin, and leptin.",
+    "action": "see_doctor",
+    "confidence": "high"
+  },
+  {
+    "category": "infection",
+    "signal": "Skin/dermal temperature elevation above personal baseline (not absolute fever) - 2-3 days pre-symptom",
+    "threshold": "Oura TemPredict (Mason 2022) detected physiological changes ~2.75 days before COVID symptom onset; ~76% detection rate before users felt symptoms. Personalized temperature deviation outperformed the absolute 38 degrees C/100 degrees F cutoff. CDC: infectious 2-3 days before symptom awareness.",
+    "source": "Mason A.E. et al. (2022). Detection of COVID-19 using multimodal data from a wearable device: results from the first TemPredict Study. Scientific Reports, 12, 3463.",
+    "url": "https://www.nature.com/articles/s41598-022-07314-0",
+    "quote": "Data in this study suggests that Oura Ring can see changes in data 76% of the time before users feel symptoms of COVID-19. Among those who tested positive, the ring detected changes in body temperature, heart rate, breathing rate, variability in heart rate, and sleep efficiency up to 2.5 days before the wearers reported their positive tests.",
+    "action": "stop_training",
+    "confidence": "high"
+  },
+  {
+    "category": "infection",
+    "signal": "Multimodal early-warning combo: temperature up + HRV down + RHR up + respiratory rate up (any 2+ together)",
+    "threshold": "TemPredict combined heart rate, HRV, respiratory rate, dermal temperature, and activity to detect COVID 2.75 days pre-diagnosis. Validation cohorts: 92% accuracy for H1N1, 88% for rhinovirus distinguishing infection vs none.",
+    "source": "Grzesiak E. et al. (2021). Assessment of the Feasibility of Using Noninvasive Wearable Biometric Monitoring Sensors to Detect Influenza and the Common Cold Before Symptom Onset. JAMA Network Open.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8482058/",
+    "quote": "Wearable device models were able to distinguish between infection and noninfection with 92% accuracy for H1N1 and 88% accuracy for rhinovirus, and distinguish between mild and moderate infection 24 hours prior to symptom onset.",
+    "action": "stop_training",
+    "confidence": "high"
+  },
+  {
+    "category": "infection",
+    "signal": "Garmin Body Battery / readiness score sustained drop with elevated stress",
+    "threshold": "Body Battery is a 0-100 composite score derived from activity, sleep, HRV (stress). Sustained drop alongside elevated resting HR + reduced HRV during sleep = candidate infection prodrome. Tel Aviv University 5,000-participant prospective study (2026, ongoing) validating Garmin metrics for respiratory infection prediction.",
+    "source": "Garmin Health / Tel Aviv University respiratory infection detection study; Conroy B. et al. validation of consumer wearable detection model.",
+    "url": "https://www.garmin.com/en-GB/blog/tel-aviv-university-studies-use-of-garmin-wearable-data-to-detect-respiratory-infections/",
+    "quote": "A consumer wearable physiology-based respiratory infection detection algorithm evaluated its performance in predicting the presence of COVID-19 or other upper respiratory infections, generating real-time alerts using physiological signals from a smartwatch, specifically using resting heart rate, respiratory rate, and heart rate variability measured during sleep.",
+    "action": "stop_training",
+    "confidence": "medium"
+  },
+  {
+    "category": "infection",
+    "signal": "Temperature deviation > +0.5 degrees C (sustained 2 days) = yellow alert; > +1.0 degrees C = stop training",
+    "threshold": "Personalized skin temperature deviation 0.5-1.0 degrees C above 7-14 day baseline for >=2 nights = elevated infection risk. Absolute fever (>=38 degrees C/100 degrees F) = mandatory stop and medical assessment.",
+    "source": "Smarr B.L. et al. (2020). Feasibility of continuous fever monitoring using wearable devices. Scientific Reports, 10:21640. TemPredict population data.",
+    "url": "https://www.nature.com/articles/s41598-020-78355-6",
+    "quote": "Core temperature daily variation is approximately 1-2 degrees C (2-4 degrees F); skin temperature daily variation is approximately 15 degrees C (27 degrees F) or more. Population benchmark cutoff of 38 degrees C/100 degrees F is noted as inadequate for personalized detection.",
+    "action": "stop_training",
+    "confidence": "high"
+  },
+  {
+    "category": "muscle_loss",
+    "signal": "Weight loss rate exceeding 1% body weight per week sustained over multiple weeks",
+    "threshold": "Helms 2014 recommends 0.5-1% BW/week to maximize muscle retention. Cited study: faster group losing 1.4% BW/week vs slower 0.7% BW/week had significantly greater FFM losses. >1.5% BW/week sustained 3+ weeks = clear over-aggressive deficit.",
+    "source": "Helms E.R., Aragon A.A., Fitschen P.J. (2014). Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation. Journal of the International Society of Sports Nutrition, 11:20.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/",
+    "quote": "Caloric intake should be set at a level that results in bodyweight losses of approximately 0.5 to 1%/wk to maximize muscle retention. Diets longer than two to four months yielding weight loss of approximately 0.5 to 1% of bodyweight weekly may be superior for LBM retention compared to shorter or more aggressive diets.",
+    "action": "downgrade",
+    "confidence": "high"
+  },
+  {
+    "category": "muscle_loss",
+    "signal": "Strength performance drop > 5% (yellow) / > 10% (red) on key compound lifts at same RPE",
+    "threshold": "Helms et al. and natural BB literature: small (<5%) strength drops are expected in deficit. >5% sustained = lean mass loss likely. >10% sustained 2 weeks = significant muscle catabolism. Soldier studies under severe restriction showed ~15% strength decrement.",
+    "source": "Institute of Medicine (1992). Not Eating Enough: When Does Energy Deficit Affect Soldier Physical Performance? National Academy Press. Helms 2014 cited above.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK232468/",
+    "quote": "In studies examining soldiers under caloric restriction, strength parameters decreased by approximately 15 percent... In the Ranger-I study, lean tissue loss increased from 30 percent of total weight loss at 6 weeks to 40 percent at 8 weeks under severe caloric restriction.",
+    "action": "downgrade",
+    "confidence": "high"
+  },
+  {
+    "category": "muscle_loss",
+    "signal": "Aerobic performance (same-HR pace) deterioration sustained 4+ weeks",
+    "threshold": "Trained athletes on 33% caloric restriction x 6 weeks: VO2max went from 42.6 to 40.8 (non-significant). Overweight individuals on calorie restriction alone: absolute VO2max dropped ~6%. Drop >2-3% sustained beyond 4 weeks at matched training = beyond noise.",
+    "source": "Stannard S.R. et al. (2018). Calorie restriction regime enhances physical performance of trained athletes; Weiss E.P. et al. - Effects of Weight Loss on Lean Mass, Strength, Bone, and Aerobic Capacity.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5161655/",
+    "quote": "In a 6-week study with trained athletes, VO2max decreased from 42.6 +/- 1.6 before caloric restriction to 40.8 +/- 1.1 after the intervention. Absolute VO2max decreased by 6% in a calorie restriction-only group, while endurance exercise alone increased it by 15%.",
+    "action": "downgrade",
+    "confidence": "medium"
+  },
+  {
+    "category": "muscle_loss",
+    "signal": "Resistance training does NOT preserve muscle = signal of excessive deficit",
+    "threshold": "Meta-analysis: resistance training 3x/week for 12-24 weeks during caloric restriction preserves 93.5% of would-be lean body mass loss. If lean mass still drops despite consistent lifting, the deficit is too aggressive (likely >25% below maintenance).",
+    "source": "Sardeli A.V. et al. (2018). Resistance Training Prevents Muscle Loss Induced by Caloric Restriction in Obese Elderly Individuals: A Systematic Review and Meta-Analysis. Nutrients, 10(4), 423.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5946208/",
+    "quote": "Resistance training reduced 93.5% of caloric restriction-induced lean body mass loss when applied three times per week for 12 to 24 weeks.",
+    "action": "downgrade",
+    "confidence": "high"
+  },
+  {
+    "category": "red_line",
+    "signal": "HRV (RMSSD) below 7-day baseline by ~3% SWC for >= 14 consecutive days despite reduced training",
+    "threshold": "SWC for resting vagal HRV ~3%. NFOR confirmed when HRV stays below baseline despite >=1 week of reduced load. Recommended hard rule: 14 consecutive days below baseline -> mandatory deload/diet break.",
+    "source": "Plews D.J., Laursen P.B., Stanley J., Kilding A.E., Buchheit M. (2013). Training adaptation and HRV in elite endurance athletes. Sports Medicine, 43(9), 773-781. Buchheit 2014 Frontiers Physiol.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23852425/",
+    "quote": "HRV that remains out of an athlete's normal range (both high as well as low) despite reduced training loads has been shown in research to be a sign of Non-Functional Overreaching.",
+    "action": "stop_training",
+    "confidence": "high"
+  },
+  {
+    "category": "red_line",
+    "signal": "Resting heart rate >= baseline + 5 bpm sustained for 2 consecutive weeks",
+    "threshold": "SWC for resting HR is ~2%; 5 bpm above baseline = well beyond noise for most individuals (baseline RHR 50-70). Two-week persistence = clear autonomic dysfunction signal.",
+    "source": "Bellenger C.R. et al. (2016) Sports Medicine 46(10), 1461-1486; Buchheit M. (2014) Frontiers in Physiology.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3936188/",
+    "quote": "SWC for resting HR ~-2%... Increases in vagal-related indices of resting and post-exercise HRV are evident when positive adaptations have occurred; conversely, decreases in HRV and elevated RHR are markers of overreaching.",
+    "action": "stop_training",
+    "confidence": "high"
+  },
+  {
+    "category": "red_line",
+    "signal": "Body weight loss > 1.5% per week sustained 3+ consecutive weeks",
+    "threshold": "Helms 2014: 0.5-1% BW/week max for muscle retention. >1.5%/week for 3+ weeks = unsustainable, high LBM-loss rate, RED-S risk. Combined with 800 kcal deficit, almost certainly will exceed safe rate in lean users.",
+    "source": "Helms E.R., Aragon A.A., Fitschen P.J. (2014). JISSN 11:20. Garthe I. et al. (2011) IJSNEM - rapid vs slow weight loss athletes.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/",
+    "quote": "Caloric intake should be set at a level that results in bodyweight losses of approximately 0.5 to 1%/wk to maximize muscle retention.",
+    "action": "stop_training",
+    "confidence": "high"
+  },
+  {
+    "category": "red_line",
+    "signal": "Sleep efficiency drop >=10% or deep sleep duration drop >=30% from baseline for 1+ week",
+    "threshold": "Overreached swimmers: sleep efficiency dropped from 95% to 82% (~13 percentage points). Deep sleep fell from 29% to 18% of TST. Total sleep time fell 5.4%. Movement during sleep rose to 49 +/- 30 (vs 31 +/- 19 in taper).",
+    "source": "Hausswirth C. et al. (2014); reviewed in Fullagar H.H.K., Bartlett J.D. (2016). Can Sleep Be Used as an Indicator of Overreaching and Overtraining in Athletes? Sports Medicine.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5928142/",
+    "quote": "Sleep efficiency drops from 95% to 82% when comparing non-overreached versus overreached swimmers. Deep sleep decreases from 29% at season start and peak training to 18% during taper. Sleep quantity declines following 30% increases in training load.",
+    "action": "stop_training",
+    "confidence": "high"
+  },
+  {
+    "category": "red_line",
+    "signal": "Strength performance drop > 10% sustained over 2 consecutive weeks (key lifts, same RPE/protocol)",
+    "threshold": "Three consecutive sessions of decreased performance = needs more recovery (deload literature). >10% sustained 2 weeks = NFOR/OTS-grade performance decrement per Meeusen criteria.",
+    "source": "Meeusen R. et al. (2013) EJSS 13(1):1-24. ECSS/ACSM consensus.",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1080/17461391.2012.730061",
+    "quote": "Non-Functional Overreaching is characterized by impaired performance lasting several days to weeks, with no performance improvement above the initial baseline... Performance decrement is observed over a period of weeks to months.",
+    "action": "stop_training",
+    "confidence": "high"
+  },
+  {
+    "category": "red_line",
+    "signal": "Amenorrhea: missed period >=3 consecutive months OR cycle length persistently >45 days",
+    "threshold": ">=3 missed cycles OR cycles >45 days = trigger for FHA workup (Endocrine Society 2017 + ACSM). RED-S primary indicator. Bone health and fertility risk.",
+    "source": "Gordon C.M. et al. (2017). JCEM 102(5):1413-1439 Endocrine Society Clinical Practice Guideline.",
+    "url": "https://academic.oup.com/jcem/article/102/5/1413/3077281",
+    "quote": "Diagnostic evaluation for FHA should be initiated in adolescents and women whose menstrual cycle interval persistently exceeds 45 days and/or those who present with amenorrhea for 3 months or more.",
+    "action": "see_doctor",
+    "confidence": "high"
+  },
+  {
+    "category": "red_line",
+    "signal": "POMS Depression-Dejection subscale rising / vigor falling for 2+ weeks; subjective mood crash",
+    "threshold": "POMS iceberg profile flattens or inverts in NFOR/OTS. Anger/vigor/fatigue subscales p<0.0001 for predicting OTS. Combined with sleep crash, this is a non-physiological stop trigger.",
+    "source": "Meeusen R. et al. (2013) EJSS consensus; Grant C. (2009) Investigation of POMS for OTS detection.",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1080/17461391.2012.730061",
+    "quote": "Mood disturbances and altered Profile of Mood States (POMS) are some of the most consistent findings in overtrained athletes; early detection of OTS can be achieved through POMS, prior to performance decline and medical issues.",
+    "action": "stop_training",
+    "confidence": "high"
+  },
+  {
+    "category": "red_line",
+    "signal": "Compulsive Exercise Test (CET) elevated subscales: rigid exercise schedule, exercise for mood reasons, guilt when not exercising",
+    "threshold": "CET-Athlete version 24 items. High scores on weight control drive, mood improvement via exercise, avoidance of negative emotions = high sensitivity for clinical eating psychopathology. Particularly important for 'grinding' personality users.",
+    "source": "Plateau C.R. et al. The Compulsive Exercise Test-Athlete version. Cited in Mathisen T.F. et al. (2022) Sports Medicine - Open.",
+    "url": "https://link.springer.com/article/10.1186/s40798-022-00425-y",
+    "quote": "The Compulsive Exercise Test-Athlete version (CET-A), a 24-item self-report questionnaire, evaluates dimensions like avoidance of negative emotions through exercise, weight control drive, and compulsive features, demonstrating utility in detecting eating psychopathology in female athletes with high sensitivity for clinical cases.",
+    "action": "see_doctor",
+    "confidence": "medium"
+  },
+  {
+    "category": "see_doctor",
+    "signal": "Exercise-induced syncope or pre-syncope (fainting during or after activity)",
+    "threshold": "ANY syncope during exercise = mandatory ECG + cardiac workup before return to training. Syncope during exercise is more ominous than post-exertional syncope.",
+    "source": "Colivicchi F. et al. (2004). Syncope as a Warning Symptom of Sudden Cardiac Death in Athletes. JACC. Reviewed in Heart Rhythm 2015.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26115828/",
+    "quote": "Exercise-induced syncope should be regarded as an important alarming symptom of an underlying cardiac disease predisposing to arrhythmic cardiac arrest. Syncope that occurs during exercise tends to be more ominous than that occurring in the postexertional state. All athletes with syncope require a focused and detailed workup for underlying cardiac causes.",
+    "action": "see_doctor",
+    "confidence": "high"
+  },
+  {
+    "category": "see_doctor",
+    "signal": "Resting heart rate < 40 bpm with symptoms (dizziness, fatigue, syncope) OR > 90 bpm unexplained sustained",
+    "threshold": "Trained athletes can have RHR 40-60 bpm asymptomatically. RHR <40 with symptoms = pathological bradycardia, cardiology referral. RHR >90 sustained without clear illness/dehydration = abnormal tachycardia (or overtraining/RED-S anorexia red flag).",
+    "source": "Cleveland Clinic; Mass General Brigham bradycardia guidelines; AHA/AAFP.",
+    "url": "https://my.clevelandclinic.org/health/diseases/17841-bradycardia",
+    "quote": "For most athletes, a slow resting heart rate is usually only considered too low when they have other symptoms. The concern arises when bradycardia causes symptoms or occurs in people without the physical conditioning that would explain the slow rate. Symptoms such as chest pain, heart palpitations, trouble breathing, dizziness, fainting, and breathlessness warrant immediate medical attention.",
+    "action": "see_doctor",
+    "confidence": "high"
+  },
+  {
+    "category": "see_doctor",
+    "signal": "Unintentional weight loss leading to BMI < 18.5 OR rapid drop > 5% BW in 1 month with restrictive eating",
+    "threshold": "DSM-5: BMI <17 = significantly low; BMI 17-18.5 = may be significantly low. Atypical anorexia: criteria met even if BMI within normal range, if significant weight loss occurred. ED referral indicated.",
+    "source": "American Psychiatric Association (2022). DSM-5-TR. Anorexia nervosa diagnostic criteria.",
+    "url": "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf",
+    "quote": "In adults, BMI of less than 17 kg/m^2 is considered significantly low; BMI 17 to less than 18.5 kg/m^2 may be significantly low depending on the patient's starting point. In atypical anorexia nervosa, all criteria for anorexia nervosa can be met for this disorder, except that despite significant weight loss the individual's weight is currently within or above the normal range.",
+    "action": "see_doctor",
+    "confidence": "high"
+  },
+  {
+    "category": "see_doctor",
+    "signal": "Chest pain during or after exercise; palpitations; new arrhythmia",
+    "threshold": "Any new exertional chest pain or palpitations = immediate evaluation (ECG, troponin if acute). Especially red flag in an aggressive deficit (electrolyte derangement risk).",
+    "source": "AAFP Exercise-Related Syncope in the Young Athlete (1999); AHA scientific statements.",
+    "url": "https://www.aafp.org/pubs/afp/issues/1999/1101/p2001.html",
+    "quote": "Symptoms such as syncope and chest pain, especially if they are accompanied by palpitations or occur with exercise in any combination, require cardiac evaluation before adolescent athletes are allowed to return to the sports field.",
+    "action": "see_doctor",
+    "confidence": "high"
+  },
+  {
+    "category": "see_doctor",
+    "signal": "Severe restrictive eating, binge-purge cycles, food rituals, EDE-Q above clinical cutoff",
+    "threshold": "EDE-Q global >= 2.8 (female cutoff 2.7, male cutoff 1.68). Combined with restriction, this triggers ED specialist referral; AI coach should NOT continue prescribing aggressive deficit.",
+    "source": "Schaefer L.M. et al. (2018) Eat Behav. EDE-Q clinical cutoffs.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6310481/",
+    "quote": "A cutoff of 2.8 on the EDE-Q has been recommended to screen for eating disorders... For males, the optimal cutoff of 1.68 yielded a sensitivity of 0.77 and specificity of 0.77.",
+    "action": "see_doctor",
+    "confidence": "high"
+  },
+  {
+    "category": "see_doctor",
+    "signal": "Persistent dizziness, orthostatic intolerance, or near-syncope with standing - electrolyte / hypovolemia / autonomic failure",
+    "threshold": "Repeated lightheadedness on standing, especially with restrictive eating + aggressive cardio, suggests dehydration, electrolyte imbalance (low sodium/potassium), or autonomic dysfunction. Combined with bradycardia in AN, mortality risk.",
+    "source": "Eating Disorders Resource: hypothermia/bradycardia in AN; Mehler P.S. et al. - medical complications of eating disorders.",
+    "url": "https://eatingdisorders.com/medical/hypothermia",
+    "quote": "Persons with chronic undernutrition experience a flattening of the normal diurnal temperature curve with eventual onset of hypothermia... patients with anorexia nervosa cannot effectively retain heat due to inability to constrict surface blood vessels and due to having less insulating fat.",
+    "action": "see_doctor",
+    "confidence": "high"
+  },
+  {
+    "category": "anti_overtraining",
+    "signal": "HRV-guided training reduces non-responder rate and lowers overtraining/injury risk vs predefined plans",
+    "threshold": "Düking 2021 meta-analysis: HRV-guided endurance training had medium effect on submaximal physiological parameters and reduced non-responder rate; the principal value is risk reduction (overtraining/injury), not raw VO2peak gain.",
+    "source": "Düking P., Zinner C., Reed J.L., Holmberg H.C., Sperlich B. (2021). Monitoring and adapting endurance training on the basis of HRV monitored by wearable technologies: A systematic review with meta-analysis. Journal of Science and Medicine in Sport, 24(11), 1180-1192.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34489178/",
+    "quote": "Participants have a greater probability to increase their aerobic performance and reduce the risk of injury and overtraining by following day-to-day training based on HRV-guided training. There were fewer non-responders regarding performance with HRV-based training.",
+    "action": "continue_monitor",
+    "confidence": "high"
+  },
+  {
+    "category": "anti_overtraining",
+    "signal": "Mandatory deload week every 4-8 weeks (volume reduced 40-50%) improves long-term progress vs continuous max-volume training",
+    "threshold": "Deload every 4-6 weeks (some literature: 8-16 weeks); volume cut 40-50% for 1 week. Three consecutive sessions of decreased performance also triggers a deload. Critical for high-grind personalities who self-select 0 rest days.",
+    "source": "Bell L. et al. (2022). Overreaching and Overtraining in Strength Sports and Resistance Training: A Scoping Review. Sports Medicine. ECSS guidance.",
+    "url": "https://www.researchgate.net/publication/342562492",
+    "quote": "Studies show programmed deloads prevent overtraining and lead to better long-term progress than training at maximum volume constantly. Three consecutive sessions with decreased performance means you need more recovery.",
+    "action": "downgrade",
+    "confidence": "medium"
+  },
+  {
+    "category": "anti_overtraining",
+    "signal": "Diet break / refeed every 8-12 weeks of deficit; total deficit phase capped at 12-16 weeks before maintenance",
+    "threshold": "Helms 2014: longer prep at 0.5-1%/week outperforms aggressive short prep for LBM. Periodic refeeds to maintenance restore leptin, T3, mood, and training capacity. Hard cap of 12-16 weeks continuous deficit recommended for natural athletes.",
+    "source": "Helms E.R., Aragon A.A., Fitschen P.J. (2014) JISSN 11:20; Trexler E.T. et al. (2014) Metabolic adaptation to weight loss.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/",
+    "quote": "Diets longer than two to four months yielding weight loss of approximately 0.5 to 1% of bodyweight weekly may be superior for LBM retention compared to shorter or more aggressive diets. Ample time should be allotted to lose body fat to avoid an aggressive deficit.",
+    "action": "downgrade",
+    "confidence": "high"
+  },
+  {
+    "category": "anti_overtraining",
+    "signal": "Subjective wellness questionnaires (Hooper Index, sRPE, sleep/mood/soreness 1-7 scales) catch overtraining before HRV does in some athletes",
+    "threshold": "Hooper Index combines sleep, fatigue, stress, muscle soreness on 1-7 Likert scales daily. Score >20 (out of 28) or > +30% above baseline = high recovery debt. Useful supplement to HRV especially in elite athletes where HRV can give equivocal signals.",
+    "source": "Saw A.E. et al. (2016). Monitoring the athlete training response: subjective self-reported measures trump commonly used objective measures: a systematic review. BJSM 50(5):281-291.",
+    "url": "https://bjsm.bmj.com/content/50/5/281",
+    "quote": "Subjective measures reflected acute and chronic training loads with superior sensitivity and consistency than commonly used objective measures... Acute and chronic increases in training load were generally associated with worsened well-being, while reductions in training load lead to improved well-being.",
+    "action": "continue_monitor",
+    "confidence": "high"
+  },
+  {
+    "category": "anti_overtraining",
+    "signal": "Forced rest days (rule-based, not user-selected) improve adherence in compulsive exercisers / high-grind users",
+    "threshold": "Compulsive exercise literature: athletes scoring high on CET avoidance subscale do not self-select rest. Coach/protocol-imposed rest days outperform self-selected for adherence and recovery outcomes in this population.",
+    "source": "Plateau C.R. et al. The Compulsive Exercise Test; Mathisen T.F. et al. (2022) Treatment Considerations for Compulsive Exercise in High-Performance Athletes. Sports Medicine - Open.",
+    "url": "https://link.springer.com/article/10.1186/s40798-022-00425-y",
+    "quote": "Compulsive exercise has been defined as a craving for physical training, resulting in uncontrollable excessive exercise behavior with harmful consequences. Maladaptive eating with simultaneous engagement in compulsive exercise can often remain undetected in athletes and contribute to the progression of an eating disorder.",
+    "action": "continue_monitor",
+    "confidence": "medium"
+  },
+  {
+    "category": "muscle_loss",
+    "signal": "Protein intake below 2.3 g/kg of lean body mass during aggressive deficit",
+    "threshold": "Helms 2014 recommends 2.3-3.1 g/kg LBM/day during contest prep; higher end for leaner / larger deficit. Below 2.3 g/kg LBM in 800 kcal deficit accelerates LBM loss.",
+    "source": "Helms E.R., Aragon A.A., Fitschen P.J. (2014) JISSN 11:20.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/",
+    "quote": "Most but not all bodybuilders will respond best to consuming 2.3-3.1 g/kg of lean body mass per day of protein, 15-30% of calories from fat, and the remainder of calories from carbohydrate.",
+    "action": "downgrade",
+    "confidence": "high"
+  }
+]

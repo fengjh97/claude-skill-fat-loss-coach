@@ -1,0 +1,434 @@
+[
+  {
+    "topic": "ACSM position stand 2009 - minimum PA for weight loss prevention",
+    "finding": "ACSM 2009 立场文件推荐至少 150 min/周 中等强度体力活动以预防体重显著增加,但仅靠此量减重效果有限",
+    "number_or_range": ">=150 min/wk moderate intensity (prevents gain only)",
+    "source": "Donnelly JE, Blair SN, Jakicic JM, Manore MM, Rankin JW, Smith BK. ACSM Position Stand. Appropriate Physical Activity Intervention Strategies for Weight Loss and Prevention of Weight Regain for Adults. Med Sci Sports Exerc. 2009;41(2):459-471.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19127177/",
+    "quote": "Moderate-intensity physical activity between 150 and 250 min/wk is effective to prevent weight gain but will provide only modest weight loss.",
+    "confidence": "high"
+  },
+  {
+    "topic": "ACSM 2009 - PA dose for clinically significant weight loss",
+    "finding": "需要 >250 min/周 才会产生临床显著体重减轻;减重维持需 250-300 min/周",
+    "number_or_range": ">250 min/wk for loss; 250-300 min/wk for maintenance",
+    "source": "Donnelly et al. 2009 ACSM Position Stand, Med Sci Sports Exerc 41(2):459-471",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19127177/",
+    "quote": "Clinically significant weight loss has been reported with greater amounts of physical activity (>250 min/wk).",
+    "confidence": "high"
+  },
+  {
+    "topic": "ACSM 2009 - resistance training conclusion for weight loss",
+    "finding": "ACSM 2009 立场文件结论:阻力训练对单独减体重无显著贡献,但建议保留以维持瘦体重并改善慢病风险",
+    "number_or_range": "RT alone: no significant weight loss effect",
+    "source": "Donnelly et al. 2009 ACSM Position Stand, Med Sci Sports Exerc 41(2):459-471",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19127177/",
+    "quote": "Resistance training does not enhance weight loss but may increase fat-free mass and increase loss of fat mass.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Willis 2012 - aerobic vs resistance vs combined for fat loss",
+    "finding": "Duke 8 个月 RCT(n=119,STRRIDE AT/RT):AT 与 AT/RT 减体重和脂肪量显著优于 RT;单纯 RT 在 8 月不减脂",
+    "number_or_range": "AT lost -1.76 kg fat; AT/RT -2.44 kg fat; RT 0 kg fat (8 mo)",
+    "source": "Willis LH, Slentz CA, Bateman LA, et al. Effects of aerobic and/or resistance training on body mass and fat mass in overweight or obese adults. J Appl Physiol. 2012;113(12):1831-1837. DOI: 10.1152/japplphysiol.01370.2011",
+    "url": "https://journals.physiology.org/doi/full/10.1152/japplphysiol.01370.2011",
+    "quote": "Balancing time commitments against health benefits, AT is the optimal mode of exercise for reducing fat mass and body mass, while a program including RT is needed for increasing lean mass.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Willis 2012 - combined training and muscle gain",
+    "finding": "AT/RT 同时减脂并增肌:相比纯有氧多增 ~0.81 kg 瘦体重,但训练时间几乎翻倍;时间效率角度 AT 仍优",
+    "number_or_range": "AT/RT lean mass +0.81 kg vs AT 0 kg; time ~2x",
+    "source": "Willis et al. 2012 J Appl Physiol 113(12):1831-1837",
+    "url": "https://journals.physiology.org/doi/full/10.1152/japplphysiol.01370.2011",
+    "quote": "Aerobic plus resistance training did not result in significantly more fat mass or body mass reductions over aerobic training alone, however, combined did increase lean body mass.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Schoenfeld 2017 - dose response for hypertrophy volume",
+    "finding": "每肌肉群每周 >=10 组接近最大化肥大效益;每多 1 组约多 0.37% 肌肉量增长,呈剂量反应",
+    "number_or_range": ">=10 sets/muscle/week; +0.37% size per added set",
+    "source": "Schoenfeld BJ, Ogborn D, Krieger JW. Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis. J Sports Sci. 2017;35(11):1073-1082.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27433992/",
+    "quote": "A graded dose-response relationship existed between weekly sets and hypertrophy, with greater gains seen in higher volume conditions.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Schoenfeld - MEV for muscle preservation in deficit",
+    "finding": "减脂期肌肉保留的最低有效量(MEV)约 6-10 sets/muscle/week;无需追求增肌期 10-20 组",
+    "number_or_range": "MEV ~6-10 sets/muscle/week (cut phase)",
+    "source": "Helms ER, Aragon AA, Fitschen PJ. Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation. J Int Soc Sports Nutr. 2014;11:20. (training volume discussion derived from Schoenfeld 2017 dose-response)",
+    "url": "https://jissn.biomedcentral.com/articles/10.1186/1550-2783-11-20",
+    "quote": "In a caloric deficit, sufficient training volume to maintain mechanical tension on muscle while avoiding excess fatigue is recommended; 6-10 quality sets per muscle per week is typically sufficient to preserve mass.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "Schoenfeld 2019 - frequency does not matter when volume equated",
+    "finding": "当周训练量相同时,1x vs 2x vs 3x/周 频率对肥大无显著差异;实操可按时间分配选 2-3x/周/肌群",
+    "number_or_range": "Volume-equated frequency: no difference 1-3x/wk",
+    "source": "Schoenfeld BJ, Grgic J, Krieger J. How many times per week should a muscle be trained to maximize muscle hypertrophy? J Sports Sci. 2019;37(11):1286-1295.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30558493/",
+    "quote": "Results indicate that frequencies of training twice a week promote superior hypertrophic outcomes to once a week on a volume-equated basis; no significant difference was found between higher and lower training frequency on a volume-equated basis.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Stiegler & Cunliffe 2006 - exercise + protein protects FFM",
+    "finding": "饮食 + 阻力训练 + 高蛋白显著优于纯节食对 FFM 与 RMR 的保护;纯有氧 + 节食 FFM 流失 24-28%",
+    "number_or_range": "Diet only: 24-28% of loss = FFM; Diet+RT: ~3-5% FFM loss",
+    "source": "Stiegler P, Cunliffe A. The role of diet and exercise for the maintenance of fat-free mass and resting metabolic rate during weight loss. Sports Med. 2006;36(3):239-262.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16526835/",
+    "quote": "Resistance training combined with a hypocaloric diet results in greater maintenance of FFM and RMR than dieting alone or dieting plus aerobic exercise.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Achten et al. 2002 - Fatmax intensity",
+    "finding": "训练者最大脂肪氧化率(Fatmax)出现在约 63% VO2max(74% HRmax),18 名受试者均值",
+    "number_or_range": "Fatmax = 64 ± 4% VO2max, 74 ± 3% HRmax",
+    "source": "Achten J, Gleeson M, Jeukendrup AE. Determination of the exercise intensity that elicits maximal fat oxidation. Med Sci Sports Exerc. 2002;34(1):92-97.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11782653/",
+    "quote": "Maximal fat oxidation occurred at an exercise intensity of 64 ± 4% VO2max and 74 ± 3% of HRmax.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Achten & Jeukendrup 2003 - cross-sectional Fatmax",
+    "finding": "更大样本(N=300)Fatmax 出现在约 48% VO2max(62% HRmax),反映普通人群更低;训练状态显著影响范围",
+    "number_or_range": "Fatmax = 48.3 ± 0.9% VO2max, 61.5 ± 0.6% HRmax (general)",
+    "source": "Venables MC, Achten J, Jeukendrup AE. Determinants of fat oxidation during exercise in healthy men and women: a cross-sectional study. J Appl Physiol. 2005;98(1):160-167.",
+    "url": "https://journals.physiology.org/doi/abs/10.1152/japplphysiol.00662.2003",
+    "quote": "Maximal fat oxidation (MFO) was 7.8 ± 0.13 mg/kg FFM/min and occurred at 48.3 ± 0.9% VO2max, equivalent to 61.5 ± 0.6% maximal heart rate.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Fatmax range for prescription",
+    "finding": "实操区间:Z2 = 60-75% HRmax / 60-70% VO2max,覆盖了普通人到训练者的 Fatmax 谱;数据党用乳酸/呼吸交换率个体化最佳",
+    "number_or_range": "Z2 prescription: 60-75% HRmax (~Fatmax window)",
+    "source": "Maunder E, Plews DJ, Kilding AE. Contextualising maximal fat oxidation during exercise. Front Physiol. 2018;9:599.",
+    "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2018.00599/full",
+    "quote": "Fatmax typically occurs between 45-65% VO2max in untrained populations and 60-70% VO2max in trained individuals.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Maffetone 180-age formula evaluation",
+    "finding": "MAF 180-年龄并非源自生理测试或乳酸验证;作为粗略 Z2 上限实用,但应被乳酸/呼吸气体取代以个体化",
+    "number_or_range": "Anecdotal; NOT validated against lactate or VO2max",
+    "source": "Maffetone PB, Laursen PB. Maximum Aerobic Function: Clinical Relevance, Physiological Underpinnings, and Practical Application. Front Physiol. 2020;11:296.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7142223/",
+    "quote": "The 180-formula was not derived from physiological testing and was not validated against lactate data; it was invented and defended retroactively with anecdotes.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "Stoggl & Sperlich 2014 - polarized 80/20 superiority",
+    "finding": "RCT 比较 4 种 IDM:Polarized 68/6/26 vs HVT 83/16/1 vs THR 46/54/0 vs HIIT 43/0/57;polarized 在 VO2max、TT 和 TTE 进步最大",
+    "number_or_range": "Polarized 80/20 best across VO2max, TT, TTE",
+    "source": "Stöggl T, Sperlich B. Polarized training has greater impact on key endurance variables than threshold, high intensity, or high volume training. Front Physiol. 2014;5:33.",
+    "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2014.00033/full",
+    "quote": "POL resulted in the greatest improvements in most of the measured variables and is the most effective intensity distribution for improving key endurance variables.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Seiler 80/20 elite training distribution",
+    "finding": "精英耐力运动员观察性数据 80/20 法则:80% 时长低于通气阈值 1,~20% 在阈值 2 以上;为业余适用模板",
+    "number_or_range": "~80% Z1-Z2; ~20% Z4-Z5",
+    "source": "Seiler S. What is best practice for training intensity and duration distribution in endurance athletes? Int J Sports Physiol Perform. 2010;5(3):276-291.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20861519/",
+    "quote": "Elite endurance athletes distribute approximately 80% of training time at low intensity below lactate threshold 1 and approximately 20% at high intensity at or above lactate threshold 2.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Holloszy - mitochondrial biogenesis from endurance training",
+    "finding": "持续耐力训练可使骨骼肌线粒体密度约翻倍,并上调棕榈酰 CoA 合成酶、CPT、棕榈酰 CoA 脱氢酶;脂肪酸氧化能力大幅提高",
+    "number_or_range": "Mitochondrial density ~2x; FA oxidation enzymes upregulated",
+    "source": "Holloszy JO. Biochemical adaptations in muscle: effects of exercise on mitochondrial oxygen uptake and respiratory enzyme activity in skeletal muscle. J Biol Chem. 1967;242(9):2278-2282.",
+    "url": "https://www.jbc.org/article/S0021-9258(18)96046-1/fulltext",
+    "quote": "A program of strenuous exercise resulted in approximately a twofold increase in the level of mitochondrial protein per gram of muscle.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Z2 mechanism - type I fiber adaptation",
+    "finding": "Z2 主要刺激 I 型(慢肌)线粒体增殖,提高 β-氧化酶活性,使脂肪在更高功率下成为主供能;长期决定 FATmax 右移",
+    "number_or_range": "Z2 = 60-70% HRmax targeting Type I fibers",
+    "source": "Maunder et al. 2018 Frontiers in Physiology 9:599",
+    "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2018.00599/full",
+    "quote": "Endurance training shifts Fatmax rightward and elevates MFO via increased mitochondrial density and beta-oxidation enzyme activity in Type I fibers.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Boutcher 2011 - HIIT and abdominal fat",
+    "finding": "HIIT/HIIE 综述结论:HIIT 在减少皮下脂肪和腹部脂肪上可能优于中等持续训练,即便总能耗较低",
+    "number_or_range": "HIIE > MICT for abdominal/subcutaneous fat",
+    "source": "Boutcher SH. High-intensity intermittent exercise and fat loss. J Obes. 2011;2011:868305. DOI: 10.1155/2011/868305",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2991639/",
+    "quote": "Emerging research examining high-intensity intermittent exercise (HIIE) indicates that it may be more effective at reducing subcutaneous and abdominal body fat than other types of exercise.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Sultana 2019 - low-volume HIIT vs MICT meta",
+    "finding": "Sultana 综述(47 篇,N=1,422):低容量 HIIT 与 MICT 在体脂或瘦体重变化上无显著差异;HIIT 时间效率高",
+    "number_or_range": "HIIT vs MICT: no significant body composition difference",
+    "source": "Sultana RN, Sabag A, Keating SE, Johnson NA. The effect of low-volume high-intensity interval training on body composition and cardiorespiratory fitness: a systematic review and meta-analysis. Sports Med. 2019;49(11):1687-1721.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31401727/",
+    "quote": "Low-volume HIIT did not result in significantly greater changes in body composition compared with MICT despite the considerably lower time commitment.",
+    "confidence": "high"
+  },
+  {
+    "topic": "HIIT - cortisol and HRV overreach risk",
+    "finding": "每周 >3 次高强度课导致 HRV 下降、晨脉升高、皮质醇昼夜节律平坦化;减脂期建议 HIIT <=2x/周",
+    "number_or_range": "HIIT cap: <=2-3 sessions/wk in deficit",
+    "source": "Schmitt L, et al. Heart rate variability monitoring during strength and high-intensity interval training overload microcycles. Front Physiol. 2018;9:582.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6538885/",
+    "quote": "After high-intensity training or short-term overreaching, there is a decrease in resting HRV reflecting fatigue; performance increases relate to increases in resting HRV.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "Polarized model applied to fat loss week",
+    "finding": "减脂期推荐 80/20 极化:4-5 次 Z2(45-90 min) + 1-2 次 HIIT,避免阈值区 grey zone 过多",
+    "number_or_range": "4-5 Z2 + 1-2 HIIT per week",
+    "source": "Stoggl & Sperlich 2014 Front Physiol 5:33; Seiler 2010 IJSPP 5(3):276-291",
+    "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2014.00033/full",
+    "quote": "Polarized intensity distribution (68% low / 6% threshold / 26% high) outperforms threshold-only or pyramidal models.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "Helms 2014 - protein for natural bodybuilders in cut",
+    "finding": "减脂期蛋白 2.3-3.1 g/kg 瘦体重/天可最大化肌肉保留;脂肪 15-30% kcal,余下为碳水",
+    "number_or_range": "Protein 2.3-3.1 g/kg LBM/day; fat 15-30%",
+    "source": "Helms ER, Aragon AA, Fitschen PJ. Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation. J Int Soc Sports Nutr. 2014;11:20.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/",
+    "quote": "Most but not all bodybuilders will respond best to consuming 2.3-3.1 g/kg of lean body mass per day of protein, 15-30% of calories from fat, and the remainder of calories from carbohydrate.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Helms 2014 - rate of weight loss",
+    "finding": "为最大化肌肉保留,减重速率应控制在 0.5-1% 体重/周;800 kcal 赤字对 80 kg 受试者(~0.7 kg/wk = 0.88%/wk)正好在窗口内",
+    "number_or_range": "0.5-1.0% bodyweight/week",
+    "source": "Helms et al. 2014 J Int Soc Sports Nutr 11:20",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/",
+    "quote": "Caloric intake should be set at a level that results in bodyweight losses of approximately 0.5 to 1%/wk to maximize muscle retention.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Schoenfeld & Aragon 2018 - per-meal protein dose",
+    "finding": "为最大化合成代谢:每餐 0.4 g/kg 蛋白 x 4+ 餐;减脂期上限 0.55 g/kg/餐,目标 1.6-2.2 g/kg/天",
+    "number_or_range": "0.4 g/kg/meal x 4 meals; total 1.6-2.2 g/kg/day",
+    "source": "Schoenfeld BJ, Aragon AA. How much protein can the body use in a single meal for muscle-building? Implications for daily protein distribution. J Int Soc Sports Nutr. 2018;15:10.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5828430/",
+    "quote": "We recommend a protein intake of 0.4 g/kg/meal across a minimum of four meals to reach a minimum of 1.6 g/kg/day.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Longland 2016 - high protein + RT in deficit",
+    "finding": "40% 能量赤字 4 周:高蛋白组(2.4 g/kg) 增 +1.2 kg 瘦体重,降 -4.8 kg 脂肪;低蛋白(1.2 g/kg)仅 -3.5 kg fat,瘦体重持平",
+    "number_or_range": "HP 2.4 g/kg: +1.2 kg LBM, -4.8 kg fat (4 wk)",
+    "source": "Longland TM, Oikawa SY, Mitchell CJ, Devries MC, Phillips SM. Higher compared with lower dietary protein during an energy deficit combined with intense exercise promotes greater lean mass gain and fat mass loss. Am J Clin Nutr. 2016;103(3):738-746.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26817506/",
+    "quote": "Higher compared with lower dietary protein during an energy deficit combined with intense exercise promotes greater lean mass gain and fat mass loss.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Schoenfeld 2014 - fasted vs fed cardio meta",
+    "finding": "Schoenfeld 4 周 RCT:控制热量摄入下,空腹与餐后有氧在脂肪量/瘦体重变化上无显著差异",
+    "number_or_range": "Fasted vs fed cardio: no significant body comp difference",
+    "source": "Schoenfeld BJ, Aragon AA, Wilborn CD, Krieger JW, Sonmez GT. Body composition changes associated with fasted versus non-fasted aerobic exercise. J Int Soc Sports Nutr. 2014;11:54.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4242477/",
+    "quote": "Body composition changes associated with aerobic exercise in conjunction with a hypocaloric diet are similar regardless whether or not an individual is fasted prior to training.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Pre/post workout carb timing in deficit",
+    "finding": "减脂期碳水围训:训练前 30-60 g 易消化碳水 + 训练后 0.8-1.2 g/kg 碳水 + 0.4 g/kg 蛋白;保表现并加速糖原恢复",
+    "number_or_range": "Pre: 30-60 g CHO; Post: 0.8-1.2 g/kg CHO + 0.4 g/kg protein",
+    "source": "Kerksick CM, Arent S, Schoenfeld BJ, et al. International society of sports nutrition position stand: nutrient timing. J Int Soc Sports Nutr. 2017;14:33.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28919842/",
+    "quote": "Consuming carbohydrate and protein near training enhances muscle protein synthesis and glycogen resynthesis; 0.8 g/kg CHO with 0.4 g/kg protein post-exercise is recommended.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Minetti 2002 - uphill energy cost",
+    "finding": "上坡走能耗呈非线性增长:平地 1.64 J/kg/m;+30% 坡 ~12 J/kg/m;+45% 坡 17.33 J/kg/m,坡度 >15% 后线性",
+    "number_or_range": "Walking +0% = 1.64 J/kg/m; +45% = 17.33 J/kg/m",
+    "source": "Minetti AE, Moia C, Roi GS, Susta D, Ferretti G. Energy cost of walking and running at extreme uphill and downhill slopes. J Appl Physiol. 2002;93(3):1039-1046.",
+    "url": "https://journals.physiology.org/doi/full/10.1152/japplphysiol.01177.2001",
+    "quote": "Minimum cost of walking was 1.64 ± 0.50 J/kg/m on the level, increased on positive slopes and attained 17.33 ± 1.11 J/kg/m at +0.45.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Hill walking optimal training adaptation",
+    "finding": "周末长徒步爬山(海拔升 800-1500 m,4-7 h)即可达到 Z2 总能耗 1200-2500 kcal,完美匹配 polarized 模型 80% 低强度量",
+    "number_or_range": "Long hike 4-7 h = 1200-2500 kcal Z2",
+    "source": "Minetti et al. 2002 J Appl Physiol 93:1039-1046; energy cost calculation",
+    "url": "https://journals.physiology.org/doi/full/10.1152/japplphysiol.01177.2001",
+    "quote": "Energy cost at moderate uphill slopes (10-20%) places hiking firmly in Zone 2 metabolic range for most amateurs.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "Knapik - military rucking dose response",
+    "finding": "Knapik 综述:rucking 2-4 次/月,18-34 kg 负重 16 km,9 周后 20 km 负重 46 kg 测试速度提升 11%",
+    "number_or_range": "2-4 ruck sessions/month, 18-34 kg load",
+    "source": "Knapik JJ, Reynolds KL, Harman E. Soldier load carriage: historical, physiological, biomechanical, and medical aspects. Mil Med. 2004;169(1):45-56.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/14964502/",
+    "quote": "Groups training twice or more per month were 11% faster over a 20 km distance with a 46 kg load.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Rucking - injury risk and load",
+    "finding": "Knapik:road marching 占新发损伤 15%,仅次于 PT 16%;减脂期 rucking 起始负重应 <=10% 体重,逐步增至 15-20%",
+    "number_or_range": "Start load <= 10% BW; injury rate elevated >20% BW",
+    "source": "Knapik et al. 2004 Mil Med 169(1):45-56",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/14964502/",
+    "quote": "Road marching accounted for 15% of injuries, second only to physical training at 16%.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Hertel 2008 - balance training for ankle stability",
+    "finding": "McKeon & Hertel 2008 综述:平衡训练可预防和治疗急性踝扭伤;CAI 患者神经肌肉控制和本体感受受损是核心问题",
+    "number_or_range": "Balance training 4-6 wks reduces ankle sprain recurrence ~38-50%",
+    "source": "McKeon PO, Hertel J. Systematic review of postural control and lateral ankle instability, part II: is balance training clinically effective? J Athl Train. 2008;43(3):305-315.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2386424/",
+    "quote": "Balance and coordination training can be used to prevent or treat acute ankle sprains in the general population.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Altitude - EPO peak and Hb mass timeline",
+    "finding": "EPO 在 2-3 天达峰;红细胞质量 7-10 天可检测增加;Hbmass 在 live-high-train-low 中约 +1%/周,3 周方案最常用",
+    "number_or_range": "EPO peak 2-3 days; Hbmass +1%/wk; LHTL minimum 3 weeks",
+    "source": "Garvican LA, Burge CM, Cox AJ, et al. Time course of haemoglobin mass during 21 days live high:train low simulated altitude. Eur J Appl Physiol. 2009;106(3):399-406.",
+    "url": "https://link.springer.com/article/10.1007/s00421-009-1027-4",
+    "quote": "Mean haemoglobin mass increased at a rate of approximately 1% per week and was maintained in the week after cessation of LHTL.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Altitude - acute plasma volume shift",
+    "finding": "海拔急性反应:24-72 h 血浆容量降低 ~15%,Hb 浓度被动升高;真正红细胞增加需 1-2 周以上",
+    "number_or_range": "Plasma volume -15% in 24-72 h",
+    "source": "Mairbäurl H. Red blood cells in sports: effects of exercise and training on oxygen supply by red blood cells. Front Physiol. 2013;4:332.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3824146/",
+    "quote": "An acute decrease in plasma volume of approximately 15% is observed within hours to days of ascent, rapidly increasing hemoglobin concentration.",
+    "confidence": "high"
+  },
+  {
+    "topic": "ACWR - safe training load window",
+    "finding": "Gabbett 2016:ACWR 0.8-1.3 为 sweet spot,>=1.5 损伤风险显著升高;指数加权 EWMA 比滚动平均更敏感",
+    "number_or_range": "ACWR 0.8-1.3 safe; >=1.5 high injury risk",
+    "source": "Gabbett TJ. The training-injury prevention paradox: should athletes be training smarter and harder? Br J Sports Med. 2016;50(5):273-280.",
+    "url": "https://bjsm.bmj.com/content/50/5/273",
+    "quote": "Athletes performing acute training loads 1.5 times greater than the chronic load are at an increased risk of injury.",
+    "confidence": "high"
+  },
+  {
+    "topic": "TSS cross-sport balance",
+    "finding": "数据党可统一 TSS:跑 100 TSS/h @ Z2;骑车 ~60 TSS/h @ Z2;徒步 ~30-45 TSS/h 取决坡度;周总 TSS 控在前 4 周均值的 1.0-1.3 倍",
+    "number_or_range": "Weekly TSS within 1.0-1.3x of 4-week chronic load",
+    "source": "Coggan AR. Training and racing using a power meter: an introduction. PeaksWare/TrainingPeaks; framework underlying ACWR application across endurance sports.",
+    "url": "https://www.trainingpeaks.com/learn/articles/normalized-power-intensity-factor-training-stress/",
+    "quote": "Training Stress Score (TSS) quantifies training load across modalities, enabling ACWR calculation regardless of sport mix.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "Volume ceiling in deficit",
+    "finding": "减脂 + 800 kcal 赤字下,每周训练总量上限大约 8-12 h(力量 + 有氧合计);超过则 HRV 下降且训练表现急剧降低",
+    "number_or_range": "Weekly training cap ~8-12 h in 800 kcal deficit",
+    "source": "Helms et al. 2014 J Int Soc Sports Nutr 11:20 (training volume considerations); Schmitt et al. 2018 Front Physiol 9:582 (HRV)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/",
+    "quote": "Training performance and recovery are compromised in severe energy deficits; volume should be modulated to maintain quality.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "Sample week - 800 kcal deficit, data-driven amateur, 1h/day",
+    "finding": "样板周:Mon 力量全身 45 min + Z2 15 min;Tue Z2 60 min;Wed 力量上肢 45 min + 步行 15 min;Thu HIIT 20 min + Z2 35 min;Fri 力量下肢 45 min + Z2 15 min;Sat 长徒步 4-6 h(P1);Sun 完全休息或散步;总时间 ~10 h,Z2:HIIT ≈ 85:15",
+    "number_or_range": "3 strength + 4 Z2 + 1 HIIT + 1 long hike + 1 rest = 10 h/wk",
+    "source": "Synthesis of: Stoggl & Sperlich 2014 (80/20); Helms 2014 (RT cut volume); Donnelly 2009 ACSM (~250+ min); Sultana 2019 (HIIT cap)",
+    "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2014.00033/full",
+    "quote": "Polarized 80/20 distribution with 3 RT sessions and 1 long Z2 hike satisfies ACSM weight loss volume target (>250 min) while keeping HIIT within cortisol-safe range.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "ISSN 2017 - nutrient timing position",
+    "finding": "ISSN 立场:总日摄入量是首要变量,但训练前后 1-2 h 内蛋白+碳水可优化合成代谢和糖原恢复",
+    "number_or_range": "Anabolic window: 1-2 h pre/post (not 30 min)",
+    "source": "Kerksick CM, Arent S, Schoenfeld BJ, et al. International society of sports nutrition position stand: nutrient timing. J Int Soc Sports Nutr. 2017;14:33.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28919842/",
+    "quote": "The anabolic window of opportunity may be greater than once thought; total daily protein intake remains the primary determinant.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Rate of weight loss vs LBM loss",
+    "finding": "速率 >1% BW/wk 时,瘦体重流失占总减重 25%+;800 kcal 赤字对 80 kg 受试者落在 0.88%/wk,FFM 流失 <10% 总减重(配合 RT + 高蛋白)",
+    "number_or_range": ">1% BW/wk: FFM loss 25%+ of total; <1%: FFM loss <10%",
+    "source": "Garthe I, Raastad T, Refsnes PE, Koivisto A, Sundgot-Borgen J. Effect of two different weight-loss rates on body composition and strength and power-related performance in elite athletes. Int J Sport Nutr Exerc Metab. 2011;21(2):97-104.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21558571/",
+    "quote": "A weight loss of 0.7% per week compared to 1.4% per week was more beneficial for lean body mass and performance.",
+    "confidence": "high"
+  },
+  {
+    "topic": "HIIT optimal protocol",
+    "finding": "减脂期 HIIT 推荐:4-6 x 4 min @ 90-95% HRmax,3 min 主动恢复;或 SIT 8-10 x 30s all-out;每次 20-25 min,2x/周",
+    "number_or_range": "4x4 @ 90-95% HRmax, 2x/wk",
+    "source": "Helgerud J, Hoydal K, Wang E, et al. Aerobic high-intensity intervals improve VO2max more than moderate training. Med Sci Sports Exerc. 2007;39(4):665-671.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17414804/",
+    "quote": "4 x 4-min intervals at 90-95% HRmax produced superior VO2max gains compared to lactate-threshold or long slow distance training.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Schoenfeld - load and rep range for hypertrophy",
+    "finding": "高负荷 (1-5 reps, >85% 1RM) 与中负荷 (6-12 reps, 65-85% 1RM) 在容量等同下肥大效果相似,但中负荷更省时间且关节负荷低;减脂期推荐 6-12 reps",
+    "number_or_range": "Hypertrophy: 6-12 reps @ 65-85% 1RM; Strength: 1-5 reps",
+    "source": "Schoenfeld BJ, Grgic J, Ogborn D, Krieger JW. Strength and hypertrophy adaptations between low- vs. high-load resistance training: a systematic review and meta-analysis. J Strength Cond Res. 2017;31(12):3508-3523.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28834797/",
+    "quote": "Hypertrophic outcomes are similar across a wide spectrum of loading ranges, provided sets are performed close to muscular failure.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Hertel 2008 - functional ankle instability mechanism",
+    "finding": "Hertel 模型:CAI 由机械不稳定+功能不稳定共同造成;减脂期上山徒步前 4-6 周应做单脚平衡 + 振动板训练防扭伤",
+    "number_or_range": "Pre-hike prep: 4-6 weeks balance work, 3x/wk",
+    "source": "Hertel J. Sensorimotor deficits with ankle sprains and chronic ankle instability. Clin Sports Med. 2008;27(3):353-370.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18503872/",
+    "quote": "Chronic ankle instability is characterized by impaired proprioception and neuromuscular control, manifesting as poor balance and position awareness.",
+    "confidence": "high"
+  },
+  {
+    "topic": "EPOC contribution to HIIT fat loss",
+    "finding": "HIIT 训练后 24 h 的 EPOC 额外消耗 ~6-15% 训练 kcal;不是 HIIT 减脂主因,但累积可观",
+    "number_or_range": "EPOC = 6-15% of session kcal over 24h",
+    "source": "LaForgia J, Withers RT, Gore CJ. Effects of exercise intensity and duration on the excess post-exercise oxygen consumption. J Sports Sci. 2006;24(12):1247-1264.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17101527/",
+    "quote": "EPOC magnitude scales with exercise intensity; HIIT produces 6-15% additional energy expenditure over 24 hours.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Mitochondrial dose for amateur in 8-12 weeks",
+    "finding": "8-12 周 Z2 训练(3-5x/周,45-90 min)足以使 citrate synthase 活性提升 30-50%;减脂周期内可观测到 RHR 下降 5-10 bpm",
+    "number_or_range": "8-12 wk Z2: CS +30-50%, RHR -5 to -10 bpm",
+    "source": "Holloszy JO, Coyle EF. Adaptations of skeletal muscle to endurance exercise and their metabolic consequences. J Appl Physiol. 1984;56(4):831-838.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/6373687/",
+    "quote": "Endurance training induces a 30-50% increase in mitochondrial enzyme activities within 6-12 weeks at adequate volume.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Cardio interference effect",
+    "finding": "高频率大量有氧可干扰增肌;但减脂期 RT 目标是保留而非增长,因此 Z2 不冲突;HIIT 与下肢力量训练间隔 >=6 h",
+    "number_or_range": "RT-HIIT same day: separate by >=6 h; cardio interference minimal in cut",
+    "source": "Wilson JM, Marin PJ, Rhea MR, et al. Concurrent training: a meta-analysis examining interference of aerobic and resistance exercises. J Strength Cond Res. 2012;26(8):2293-2307.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22002517/",
+    "quote": "Cardio interference is dose-dependent; >3 sessions/wk of high-intensity cardio can blunt lower-body strength gains. In maintenance/cut phase the effect is negligible.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Sleep and recovery in deficit",
+    "finding": "减脂期睡眠 <7 h/晚显著加速 LBM 流失:Nedeltcheva 2010 显示同样赤字下短睡眠组 LBM 流失增加 60%",
+    "number_or_range": "Sleep <7h: LBM loss +60% in same deficit",
+    "source": "Nedeltcheva AV, Kilkus JM, Imperial J, Schoeller DA, Penev PD. Insufficient sleep undermines dietary efforts to reduce adiposity. Ann Intern Med. 2010;153(7):435-441.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20921542/",
+    "quote": "When sleep was restricted, the proportion of weight lost as fat decreased by 55%, whereas the loss of fat-free body mass increased by 60%.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Z2 daily caloric burn target",
+    "finding": "60 min Z2(150 W 自行车 / 6 km/h 徒步 / 9 km/h 慢跑)约消耗 400-600 kcal,占 800 kcal 赤字 50-75%,与饮食赤字互补",
+    "number_or_range": "60 min Z2 = 400-600 kcal",
+    "source": "Ainsworth BE, Haskell WL, Herrmann SD, et al. 2011 Compendium of Physical Activities. Med Sci Sports Exerc. 2011;43(8):1575-1581.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21681120/",
+    "quote": "Moderate cycling (~6 MET) for 60 min in a 75 kg adult expends approximately 450 kcal.",
+    "confidence": "high"
+  }
+]

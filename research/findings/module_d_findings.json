@@ -1,0 +1,515 @@
+[
+  {
+    "rule_name": "DAILY_INTENSITY_REST",
+    "category": "1_daily_training_decision_tree",
+    "pseudocode": "if (HRV_today < HRV_baseline7d - 1.0 * HRV_SD7d) OR (RHR_7d_trend >= +5 bpm vs 28d_baseline) OR (skin_temp_dev >= +0.6 C vs 14d_baseline) OR (Training_Readiness < 25) OR (Body_Battery_wake < 25) then output = {tier: 'REST', duration_min: 0, intensity_cap_pctMaxHR: 0, zone_cap: 'Z0', notes: 'Active recovery walk <30min @ Z1 optional'}",
+    "thresholds": {
+      "HRV_drop_vs_baseline_SD": -1.0,
+      "RHR_increase_bpm": 5,
+      "skin_temp_deviation_C": 0.6,
+      "Training_Readiness_max": 25,
+      "Body_Battery_wake_max": 25
+    },
+    "scientific_basis": "RHR rise of >=5 bpm above baseline is a classical functional-overreaching/illness marker (Dressendorfer 1985, re-cited Buchheit 2014). HRV drop >1 SD below smallest-worthwhile-change band signals parasympathetic withdrawal/maladaptation. Skin temperature elevation >0.5-0.6 C reliably flags pre-symptomatic infection in wearable studies. Garmin Body Battery <25 = Very Low reserve, official manufacturer guidance is to rest.",
+    "sources": [
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3936188/", "title": "Buchheit 2014 - Monitoring training status with HR measures (Frontiers Physiol)", "quote": "Measures derived from 5-min recordings of resting and submaximal exercise heart rate are likely the most useful tools... RHR increases of >5 bpm have been historically associated with maladaptation."},
+      {"url": "https://www.runstreet.com/blog/garmin-body-battery", "title": "Garmin Body Battery interpretation", "quote": "5 to 25 is very low reserve energy... better to take an easy day or rest day than to push it with a hard workout."}
+    ],
+    "confidence": "high"
+  },
+  {
+    "rule_name": "DAILY_INTENSITY_LIGHT",
+    "category": "1_daily_training_decision_tree",
+    "pseudocode": "if NOT REST AND ((HRV_today < HRV_baseline7d - 0.5 * HRV_SD7d) OR (Training_Readiness in [25,49]) OR (Body_Battery_wake in [25,49]) OR (deep_sleep_min < 45) OR (RPE_yesterday >= 8)) then output = {tier: 'LIGHT', duration_min: 45, intensity_cap_pctMaxHR: 70, zone_cap: 'Z2', notes: 'Aerobic base only, conversational pace'}",
+    "thresholds": {
+      "HRV_drop_vs_baseline_SD": -0.5,
+      "Training_Readiness_range": [25, 49],
+      "Body_Battery_wake_range": [25, 49],
+      "deep_sleep_min_min": 45,
+      "RPE_yesterday_min": 8,
+      "duration_cap_min": 45,
+      "MaxHR_cap_pct": 70
+    },
+    "scientific_basis": "Vesterinen 2016 used LnRMSSD7d outside of mean +/- 0.5 SD smallest-worthwhile-change band to downgrade prescribed training from high to low intensity. Garmin Training Readiness 25-49 = 'Low' classification recommending easy/Z2 training. Deep sleep <45 min is below the bottom of the 10-20% of 7-9h range (40-110 min) and reduces GH-mediated recovery. RPE >=8 the prior day reliably predicts elevated training stress and degraded next-day HRV.",
+    "sources": [
+      {"url": "https://pubmed.ncbi.nlm.nih.gov/26909534/", "title": "Vesterinen 2016 - Individual Endurance Training Prescription with HRV", "quote": "Smallest worthwhile change was derived from mean +/- 0.5 SD of LnRMSSD in the familiarization period... morning LnRMSSD7d was used to prescribe training."},
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5673663/", "title": "Foster - Session-RPE Method for Training Load Monitoring", "quote": "Session-RPE multiplied by duration provides a valid global training load metric in multiple sports."}
+    ],
+    "confidence": "high"
+  },
+  {
+    "rule_name": "DAILY_INTENSITY_MODERATE",
+    "category": "1_daily_training_decision_tree",
+    "pseudocode": "if NOT (REST or LIGHT) AND (HRV_today within +/- 0.5 SD of baseline7d) AND (Training_Readiness in [50,74]) AND (Body_Battery_wake in [50,74]) AND (RPE_yesterday < 8) then output = {tier: 'MODERATE', duration_min: 75, intensity_cap_pctMaxHR: 85, zone_cap: 'Z3', notes: 'Tempo / threshold OK, no max-HR intervals'}",
+    "thresholds": {
+      "HRV_band_SD": [-0.5, 0.5],
+      "Training_Readiness_range": [50, 74],
+      "Body_Battery_wake_range": [50, 74],
+      "RPE_yesterday_max": 7,
+      "duration_cap_min": 75,
+      "MaxHR_cap_pct": 85
+    },
+    "scientific_basis": "When HRV is within the SWC band, the autonomic system has adapted; Düking 2021 meta-analysis showed HRV-guided assignment to moderate sessions in this band yields equivalent or better fitness gains with fewer non-responders. Garmin Training Readiness 50-74 = 'Moderate' explicitly suggesting moderate intensity training.",
+    "sources": [
+      {"url": "https://pubmed.ncbi.nlm.nih.gov/34489178/", "title": "Düking 2021 - Monitoring and adapting endurance training on the basis of HRV: systematic review with meta-analysis", "quote": "HRV-guided endurance training had a medium-sized effect on submaximal physiological parameters... fewer non-responders regarding performance with HRV-based training."},
+      {"url": "https://the5krunner.com/garmin-features/training/training-readiness/", "title": "Garmin Training Readiness", "quote": "Moderate scores (40-59) suggest considering easier training or adjusting intensity."}
+    ],
+    "confidence": "high"
+  },
+  {
+    "rule_name": "DAILY_INTENSITY_GREEN_LIGHT",
+    "category": "1_daily_training_decision_tree",
+    "pseudocode": "if (HRV_today >= HRV_baseline7d + 0.5 * HRV_SD7d) AND (Training_Readiness >= 75) AND (Body_Battery_wake >= 75) AND (RHR_today <= RHR_baseline7d) AND (deep_sleep_min >= 60) AND (skin_temp_dev < +0.3 C) AND (RPE_yesterday <= 6) then output = {tier: 'GREEN_LIGHT', duration_min: 120, intensity_cap_pctMaxHR: 100, zone_cap: 'Z5', notes: 'HIIT / threshold / max-effort sessions authorized'}",
+    "thresholds": {
+      "HRV_min_SD_above_baseline": 0.5,
+      "Training_Readiness_min": 75,
+      "Body_Battery_wake_min": 75,
+      "deep_sleep_min_min": 60,
+      "skin_temp_deviation_max_C": 0.3,
+      "RPE_yesterday_max": 6,
+      "duration_cap_min": 120,
+      "MaxHR_cap_pct": 100
+    },
+    "scientific_basis": "Vesterinen 2016 + Plews/Laursen frameworks prescribe high-intensity sessions only when LnRMSSD is at or above baseline SWC band. Garmin Training Readiness 75+ classified 'High' and is the official trigger for hard workouts/intervals/races. All-clear on RHR, skin temp, and deep sleep ensures no infection-onset or sleep-debt confound.",
+    "sources": [
+      {"url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2014.00073/full", "title": "Buchheit 2014 - Monitoring training status with HR measures", "quote": "RMSSD is the preferred index... positive trend above baseline indicates supercompensation and tolerance for high-intensity work."},
+      {"url": "https://www.garmin.com/en-US/garmin-technology/running-science/physiological-measurements/training-readiness/", "title": "Garmin Training Readiness official", "quote": "High scores (60+) are good days for scheduled hard workouts, intervals, or races."}
+    ],
+    "confidence": "high"
+  },
+  {
+    "rule_name": "ACWR_DETRAINED_RAMP",
+    "category": "2_weekly_load_adjustment",
+    "pseudocode": "if ACWR < 0.8 then next_week_TSS = current_week_TSS * 1.10  // ramp up cautiously; if ACWR < 0.5 for >=2 weeks then next_week_TSS = current_week_TSS * 1.15 AND log_warning('detraining')",
+    "thresholds": {
+      "ACWR_lower_danger": 0.8,
+      "ACWR_severely_detrained": 0.5,
+      "weekly_TSS_ramp_pct": 10
+    },
+    "scientific_basis": "Gabbett 2016 'training-injury paradox': ACWR <0.8 = undertraining zone associated with elevated injury risk on return to training. High chronic workload protects against injury; ramping by ~10%/week respects the classical Foster 'rule of 10' acute spike limit.",
+    "sources": [
+      {"url": "https://www.researchgate.net/publication/290431785_The_training-injury_prevention_paradox", "title": "Gabbett 2016 - Training-injury prevention paradox (BJSM)", "quote": "Sweet spot for reducing injury risk is between 0.8 and 1.3; below 0.8 injury risk begins to increase again due to undertraining."}
+    ],
+    "confidence": "high"
+  },
+  {
+    "rule_name": "ACWR_SWEET_SPOT_MAINTAIN",
+    "category": "2_weekly_load_adjustment",
+    "pseudocode": "if 0.8 <= ACWR <= 1.3 then next_week_TSS = current_week_TSS * 1.05  // safe progressive overload",
+    "thresholds": {
+      "ACWR_lower": 0.8,
+      "ACWR_upper": 1.3,
+      "weekly_TSS_progression_pct": 5
+    },
+    "scientific_basis": "Gabbett 2016 sweet-spot zone (0.8-1.3) is associated with lowest injury rates across multiple team sports. Maintaining within this band while applying mild progressive overload (~5%/wk) is the canonical periodization rule.",
+    "sources": [
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047972/", "title": "Systematic Review - ACWR and Injury Risk", "quote": "ACWR between 0.8 and 1.3 represents the 'sweet spot' with the lowest associated injury risk."}
+    ],
+    "confidence": "high"
+  },
+  {
+    "rule_name": "ACWR_CAUTION_HOLD",
+    "category": "2_weekly_load_adjustment",
+    "pseudocode": "if 1.3 < ACWR <= 1.5 then next_week_TSS = current_week_TSS * 0.90 AND swap_one_HIIT_for_Z2",
+    "thresholds": {
+      "ACWR_lower": 1.3,
+      "ACWR_upper": 1.5,
+      "weekly_TSS_reduction_pct": 10
+    },
+    "scientific_basis": "ACWR 1.3-1.5 sits at the edge of the danger zone (Gabbett 2016). Reducing acute load by ~10% and substituting one high-intensity session for a Z2 session brings the athlete back toward the sweet-spot floor.",
+    "sources": [
+      {"url": "https://blog.rypt.app/sandc/acwr-optimize-training-load-reduce-injury-risk/", "title": "ACWR Practical Implementation", "quote": "ACWR above 1.5 has been linked to a 2- to 4-fold increase in injury risk; 1.3-1.5 is a transitional caution zone."}
+    ],
+    "confidence": "medium"
+  },
+  {
+    "rule_name": "ACWR_DANGER_DELOAD",
+    "category": "2_weekly_load_adjustment",
+    "pseudocode": "if ACWR > 1.5 then mandate_deload_week(next_week_TSS = current_week_TSS * 0.60, all_sessions_intensity_cap = 'Z2')",
+    "thresholds": {
+      "ACWR_min": 1.5,
+      "deload_TSS_multiplier": 0.6,
+      "intensity_cap": "Z2"
+    },
+    "scientific_basis": "Gabbett 2016 and follow-up reviews show ACWR >1.5 is associated with 2-4x injury risk. A 40% acute load reduction with strict Z2 cap is the standard deload prescription to bring ACWR back into 0.8-1.3 within 7-10 days.",
+    "sources": [
+      {"url": "https://www.researchgate.net/publication/283317827_The_acute_Chronic_workload_ratio_predicts_injury", "title": "Gabbett & Hulin - ACWR predicts injury (rugby league)", "quote": "Players with an ACWR >1.5 were 2 to 4 times more likely to sustain a subsequent injury."}
+    ],
+    "confidence": "high"
+  },
+  {
+    "rule_name": "WEEKLY_TSS_DELTA_SPIKE_GUARD",
+    "category": "2_weekly_load_adjustment",
+    "pseudocode": "if (this_week_TSS - last_week_TSS) / last_week_TSS > 0.20 then cap_this_week_TSS = last_week_TSS * 1.20 AND notify('weekly load increase exceeded 20% safe limit')",
+    "thresholds": {
+      "weekly_TSS_delta_cap_pct": 20
+    },
+    "scientific_basis": "Foster's classical 'rule of 10%' and its evolved 10-20% safe-progression band; week-on-week increases >20% are repeatedly associated in cohort data with elevated soft-tissue injury within 2-4 weeks.",
+    "sources": [
+      {"url": "https://www.trainingpeaks.com/coach-blog/the-4-signs-of-overtraining/", "title": "TrainingPeaks - 4 Signs of Overtraining", "quote": "Increasing weekly training load by more than 10-20% predisposes athletes to overuse injury."}
+    ],
+    "confidence": "medium"
+  },
+  {
+    "rule_name": "HOOPER_INDEX_OVERREACH_FLAG",
+    "category": "2_weekly_load_adjustment",
+    "pseudocode": "compute Hooper_Index = sleep_quality + stress + fatigue + DOMS  (each 1-7); if Hooper_Index >= 20 for 3 consecutive days then mandate_deload_week AND set next_week_intensity_cap = 'Z2'",
+    "thresholds": {
+      "Hooper_Index_per_item_range": [1, 7],
+      "Hooper_Index_danger_total": 20,
+      "consecutive_days_trigger": 3
+    },
+    "scientific_basis": "Hooper Index aggregates 4 subjective markers (DOMS, stress, fatigue, sleep quality) on a 1-7 scale (sum 4-28); sustained scores >=20 reliably precede non-functional overreaching in multiple soccer/endurance cohorts.",
+    "sources": [
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9367927/", "title": "Monitoring Psychometric States of Recovery in Soccer Players", "quote": "Hooper questionnaire quantifies DOMS, stress, fatigue, and sleep quality on a 1-7 scale; values are an effective early-detection strategy for overtraining syndrome."}
+    ],
+    "confidence": "medium"
+  },
+  {
+    "rule_name": "REFEED_TRIGGER_PHYSIOLOGICAL",
+    "category": "3_diet_microtuning",
+    "pseudocode": "if (HRV_today < HRV_baseline7d - 1.0*SD7d for >=3 of last 5 days) OR (RHR_7d > RHR_28d_baseline + 4 bpm) OR (Body_Battery_wake_7d_mean < 35) then schedule_refeed_today(target_kcal = TDEE_maintenance, carb_g = 5 g/kg_bodyweight, fat_g = 0.6 g/kg, protein_g = 2.0 g/kg, duration_days = 1)",
+    "thresholds": {
+      "HRV_drop_below_baseline_SD": -1.0,
+      "HRV_drop_consecutive_days": 3,
+      "HRV_lookback_days": 5,
+      "RHR_increase_bpm": 4,
+      "BB_wake_7d_mean_max": 35,
+      "refeed_carb_g_per_kg": 5,
+      "refeed_duration_days": 1
+    },
+    "scientific_basis": "Trexler 2014 documents that energy restriction drives leptin and T3 down and cortisol up; a single high-carb day (~5 g/kg) raises 24-h leptin and signals temporarily restored energy availability. Helms 2014 recommends periodic carb-led refeeds in physique athletes when objective recovery markers degrade.",
+    "sources": [
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3943438/", "title": "Trexler 2014 - Metabolic adaptation to weight loss: implications for the athlete (JISSN)", "quote": "The proposed goal of periodic refeeding is to temporarily increase circulating leptin and stimulate the metabolic rate... typically lasting three days or incorporating 24-hour refeeds once or twice per week."},
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/", "title": "Helms 2014 - Evidence-based recommendations for natural bodybuilding contest preparation", "quote": "Weekly refeed days... warrant further investigation; carbohydrate is the predominant macronutrient elevated."}
+    ],
+    "confidence": "medium"
+  },
+  {
+    "rule_name": "REFEED_TRIGGER_BEHAVIORAL",
+    "category": "3_diet_microtuning",
+    "pseudocode": "if (subjective_hunger_VAS >= 8/10 for >=4 of last 7 days) OR (training_RPE > expected_RPE + 2 for >=3 sessions in 7 days) then schedule_refeed_today(target_kcal = TDEE_maintenance, carb_g = 5 g/kg, duration_days = 1)",
+    "thresholds": {
+      "hunger_VAS_min": 8,
+      "hunger_days_in_window": 4,
+      "RPE_overshoot_min": 2,
+      "RPE_overshoot_sessions": 3
+    },
+    "scientific_basis": "Peos 2021 ICECAP showed intermittent dieters report reduced hunger and increased satiety/PYY vs continuous restriction; planned refeeds attenuate the appetite drift that precipitates binge-rebounds. Foster session-RPE drift +2 vs expected is a validated load-management red flag.",
+    "sources": [
+      {"url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7906362/", "title": "Peos 2021 - ICECAP trial secondary analysis (PLOS ONE)", "quote": "Intermittent dieting was associated with reduced hunger and increased satisfaction... a 1-week diet break improves muscle endurance during intermittent dieting."},
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5673663/", "title": "Session-RPE Method for Training Load Monitoring", "quote": "Session-RPE is a valid index for monitoring training intensity in many sports."}
+    ],
+    "confidence": "medium"
+  },
+  {
+    "rule_name": "DIET_BREAK_TRIGGER",
+    "category": "3_diet_microtuning",
+    "pseudocode": "if (continuous_deficit_weeks >= 8) OR (body_weight_EMA_7d unchanged for >=14 days AND >=3 of [HRV_below_baseline, RHR_above_baseline, skin_temp_above_baseline, BB_wake<40] are true) then schedule_diet_break(target_kcal = TDEE_maintenance, duration_days = 14)",
+    "thresholds": {
+      "continuous_deficit_weeks_max": 8,
+      "weight_plateau_days": 14,
+      "objective_marker_count_required": 3,
+      "diet_break_duration_days": 14
+    },
+    "scientific_basis": "MATADOR (Byrne 2018) showed 2-week diet break / 2-week deficit cycling produced superior fat loss and 6-month weight-loss retention vs continuous restriction; key mechanism was attenuated reduction in REE. Diet break length of 14 days specifically validated.",
+    "sources": [
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5803575/", "title": "Byrne 2018 - MATADOR study (Int J Obesity)", "quote": "Intermittent ER, delivered as alternating 2-week blocks of ER and energy balance, resulted in greater weight loss without greater loss of fat-free mass, attenuation of the reduction in resting energy expenditure, and superior weight loss retention after 6 months."}
+    ],
+    "confidence": "high"
+  },
+  {
+    "rule_name": "DIET_BREAK_LENGTH_SELECTOR",
+    "category": "4_plateau_protocol",
+    "pseudocode": "function diet_break_length(): if continuous_deficit_weeks in [4,6] AND signals_mild() then return 5;  elif continuous_deficit_weeks in [6,10] AND signals_moderate() then return 7;  elif continuous_deficit_weeks >= 10 OR signals_severe() then return 14;  else return 0",
+    "thresholds": {
+      "short_break_days": 5,
+      "medium_break_days": 7,
+      "long_break_days": 14,
+      "signals_severe_definition": "any 2 of: HRV_7d_mean < baseline - 1SD, RHR_7d > baseline + 5bpm, BB_wake_7d_mean < 30, weight_EMA flat >=21d"
+    },
+    "scientific_basis": "Peos 2021 ICECAP demonstrated 1-week breaks improved muscle endurance with similar fat loss to continuous restriction. MATADOR demonstrated 2-week breaks specifically attenuate adaptive thermogenesis. 5-day breaks remain anecdotal; 7- and 14-day breaks have RCT support.",
+    "sources": [
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5803575/", "title": "Byrne 2018 MATADOR", "quote": "Alternating 2-week blocks of ER and energy balance produced superior outcomes."},
+      {"url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7906362/", "title": "Peos 2021 - ICECAP 1-week diet break secondary analysis", "quote": "A 1-week diet break improves muscle endurance during an intermittent dieting regime in adult athletes."}
+    ],
+    "confidence": "high"
+  },
+  {
+    "rule_name": "CARB_REFEED_VS_FULL_REFEED_SELECTOR",
+    "category": "4_plateau_protocol",
+    "pseudocode": "if duration_days == 1 then use CARB_REFEED(carb = 5 g/kg, fat = baseline_deficit_level, protein = 2.0 g/kg);  elif duration_days >= 5 then use FULL_REFEED(all macros to maintenance, carb >= 4 g/kg, fat >= 0.8 g/kg, protein = 2.0 g/kg)",
+    "thresholds": {
+      "carb_refeed_carb_g_per_kg": 5,
+      "full_refeed_carb_g_per_kg_min": 4,
+      "full_refeed_fat_g_per_kg_min": 0.8,
+      "protein_g_per_kg": 2.0
+    },
+    "scientific_basis": "Single-day carb refeeds raise leptin for <24h (insufficient to fully restore T3/leptin axis), best suited for short metabolic 'nudge'. Multi-day full refeeds restore all macro signaling pathways (insulin, T3, leptin, reproductive hormones) and require fat and protein elevation, not only carbs (Trexler 2014, Helms 2014).",
+    "sources": [
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3943438/", "title": "Trexler 2014 - Metabolic adaptation to weight loss", "quote": "Refeeds may increase leptin for less than 24 hours but most likely not for longer; carbohydrate increases are the predominant lever."},
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/", "title": "Helms 2014 - Natural bodybuilding contest prep", "quote": "Macronutrient recommendations during refeeds emphasize carbohydrate but also reflect maintenance of protein at 2.3-3.1 g/kg LBM."}
+    ],
+    "confidence": "medium"
+  },
+  {
+    "rule_name": "PLATEAU_DETECTION_EMA",
+    "category": "4_plateau_protocol",
+    "pseudocode": "compute weight_EMA_7d = 0.2 * weight_today + 0.8 * weight_EMA_7d_yesterday;  if (weight_EMA_7d_now - weight_EMA_7d_14d_ago) >= -0.005 * body_weight then flag_plateau = true",
+    "thresholds": {
+      "EMA_alpha": 0.2,
+      "plateau_window_days": 14,
+      "plateau_weight_change_threshold_pct": -0.5
+    },
+    "scientific_basis": "Use EMA (alpha=0.2) to smooth daily weight noise (~0.5-1 kg from hydration/glycogen/sodium). A 14-day window of <0.5% body weight drop while in deficit qualifies as a plateau; this matches the practical threshold under which metabolic adaptation begins to dominate over restored energy balance.",
+    "sources": [
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11132924/", "title": "Physiology of the Weight Loss Plateau (2024)", "quote": "Most people experience a plateau after 6-10 months when weight stabilizes; metabolic adaptation begins as early as the first four weeks of caloric restriction."},
+      {"url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8196522/", "title": "Metabolic adaptation associated with less weight loss in low-energy diets", "quote": "Total energy expenditure drops by approximately 15% after a 10% reduction in body weight."}
+    ],
+    "confidence": "high"
+  },
+  {
+    "rule_name": "PLATEAU_DECISION_MATRIX",
+    "category": "4_plateau_protocol",
+    "pseudocode": "if flag_plateau:  signals = count_true([HRV_7d<baseline-0.5SD, RHR_7d>baseline+3, skin_temp_7d>baseline+0.3, BB_wake_7d_mean<45]);  if signals == 0 then action = 'audit_intake_and_NEAT' (likely tracking drift, not adaptation);  elif signals in [1,2] then action = 'one_day_full_refeed' (rule REFEED_TRIGGER_PHYSIOLOGICAL);  elif signals in [3,4] then action = 'diet_break_14_days'",
+    "thresholds": {
+      "signals_audit_only": 0,
+      "signals_refeed_range": [1, 2],
+      "signals_full_diet_break_min": 3
+    },
+    "scientific_basis": "MATADOR-style intermittent restriction is the highest-evidence response when multiple objective recovery markers degrade. A plateau without HRV/RHR/skin-temp/BB drift is more often explained by silent intake creep, lower NEAT, or measurement error than by true metabolic adaptation.",
+    "sources": [
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5803575/", "title": "Byrne 2018 MATADOR", "quote": "Intermittent ER attenuates the reduction in resting energy expenditure."},
+      {"url": "https://pmgcare.com/understanding-metabolic-adaptation-why-weight-loss-plateaus-happen/", "title": "Metabolic Adaptation review", "quote": "A plateau is rarely explained by metabolic adaptation alone; logging drift, weekend intake, lower steps... often arrive at the same time."}
+    ],
+    "confidence": "medium"
+  },
+  {
+    "rule_name": "HIKE_GO_NOGO_DECISION",
+    "category": "5_mountain_activity",
+    "pseudocode": "if (HRV_today >= HRV_baseline7d - 0.5*SD7d) AND (Body_Battery_wake >= 60) AND (Training_Readiness >= 50) AND (skin_temp_dev < +0.5 C) AND (RHR_today <= RHR_baseline7d + 3 bpm) AND (deep_sleep_min_last_night >= 60) then GO; elif >=2 of these fail then NO_GO; else CONDITIONAL_GO(hike_intensity_cap = Z2, duration_cap_hr = 4)",
+    "thresholds": {
+      "HRV_SD_band_min": -0.5,
+      "BB_wake_min": 60,
+      "Training_Readiness_min": 50,
+      "skin_temp_dev_max_C": 0.5,
+      "RHR_max_bpm_above_baseline": 3,
+      "deep_sleep_min_min": 60,
+      "conditional_intensity_cap": "Z2",
+      "conditional_duration_cap_hr": 4
+    },
+    "scientific_basis": "Long-duration hikes accumulate TSS comparable to endurance training sessions; the same morning physiological readiness gates that govern intervals apply (Buchheit 2014, Düking 2021). Body Battery >=60 indicates 'medium' reserve sufficient for sustained moderate-intensity work.",
+    "sources": [
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3936188/", "title": "Buchheit 2014 - Monitoring training status", "quote": "Resting HRV provides a quantitative summary of cumulative training, sleep and stress and is sensitive to upcoming maladaptation."},
+      {"url": "https://www.garmin.com/en-US/blog/fitness/5-reasons-your-body-battery-running-low/", "title": "Garmin Body Battery guidance", "quote": "Body Battery 76-100 is high reserve... 51-75 medium reserve."}
+    ],
+    "confidence": "medium"
+  },
+  {
+    "rule_name": "REAL_TIME_STAMINA_REST_TRIGGER",
+    "category": "5_mountain_activity",
+    "pseudocode": "during_hike:  if current_stamina_pct <= 30 then mandate_rest_5min AND drop_intensity_to_Z1; if current_stamina_pct <= 15 OR potential_stamina_pct <= 25 then trigger_turnaround_protocol(notify_partner=true, navigate_to_safest_descent)",
+    "thresholds": {
+      "rest_trigger_current_pct": 30,
+      "turnaround_current_pct": 15,
+      "turnaround_potential_pct": 25,
+      "mandatory_rest_min": 5
+    },
+    "scientific_basis": "Garmin Real-Time Stamina (Firstbeat) splits remaining capacity into 'current' (anaerobic/local fatigue, recoverable with rest) and 'potential' (CNS/glycogen, non-recoverable mid-activity). Once potential <25% the safety margin to bonk is too thin to continue ascending; descending while still capable is the standard mountaineering rule.",
+    "sources": [
+      {"url": "https://www.garmin.com/en-US/blog/outdoor/introducing-the-garmin-real-time-stamina-feature/", "title": "Garmin Real-time Stamina official", "quote": "Current Stamina reflects remaining capacity at the present effort... Potential Stamina reflects the broader, longer-lasting fatigue; return to moderate effort and current stamina replenishes toward potential."}
+    ],
+    "confidence": "medium"
+  },
+  {
+    "rule_name": "ALTITUDE_EXTRA_ASSESSMENT_GATE",
+    "category": "5_mountain_activity",
+    "pseudocode": "if planned_max_altitude_m >= 2500:  require_pre_hike_SpO2 >= 95% at sea_level AND require_first_hour_HR_at_altitude < 0.75 * MaxHR;  if at-altitude SpO2 <= 91% during exercise OR (HR_rest at altitude >= HR_rest_sealevel + 20 bpm) then enforce_descent_500m AND rest_24h",
+    "thresholds": {
+      "altitude_assessment_trigger_m": 2500,
+      "exercise_SpO2_descent_pct": 91,
+      "HR_rest_rise_descent_bpm": 20,
+      "descent_meters": 500,
+      "rest_hours": 24,
+      "acclimatization_days_per_1000m_above_2500": 1.5
+    },
+    "scientific_basis": "Karinen 2010: exercise SpO2 <=91% at 2400 m had 92% sensitivity for predicting AMS on further ascent. Standard altitude medicine recommends 1-3 days acclimatization per 1000 m above 2500 m, and descent of 500 m + 24h rest if AMS signs appear.",
+    "sources": [
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3431006/", "title": "Karinen 2012 - HRV at 2400m predicts AMS", "quote": "At 2400 m, exercise SpO2 <= 91% had 92% sensitivity for AMS if ascent continued without extra acclimatization days."},
+      {"url": "https://www.princeton.edu/~oa/safety/altitude.html", "title": "OA Guide to High Altitude", "quote": "Above 3000m ascend by 300-600 m/d with a rest day for every 1000 m gained."}
+    ],
+    "confidence": "high"
+  },
+  {
+    "rule_name": "POST_HIKE_RECOVERY_FORCE_REST",
+    "category": "5_mountain_activity",
+    "pseudocode": "if yesterday_hike_TSS >= 250 OR yesterday_hike_duration_hr >= 6 OR (yesterday_hike_elevation_gain_m >= 1500) then force_today_REST AND force_tomorrow_LIGHT_only AND require_HRV_recovery_to_baseline before next GREEN_LIGHT",
+    "thresholds": {
+      "TSS_force_rest_threshold": 250,
+      "duration_hr_force_rest": 6,
+      "elevation_gain_m_force_rest": 1500,
+      "rest_days": 1,
+      "light_days": 1
+    },
+    "scientific_basis": "Single-day TSS >=250 (Coggan classification: very demanding, multi-day recovery) reliably suppresses HRV for 48-72h. Eccentric load from descent (high elevation loss) drives delayed-onset muscle damage peaking 24-48h post-effort.",
+    "sources": [
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8507742/", "title": "HRV-Guided Training Meta-Analysis", "quote": "HRV-guided assignment of recovery days based on parasympathetic withdrawal after very-demanding sessions reduces injury and improves adaptation."}
+    ],
+    "confidence": "medium"
+  },
+  {
+    "rule_name": "MORNING_BRIEFING_INPUT_CONTRACT",
+    "category": "6_daily_briefing_template",
+    "pseudocode": "morning_inputs = {date, body_weight_kg, body_weight_EMA_7d_kg, HRV_RMSSD_ms, HRV_baseline_7d_ms, HRV_SD_7d, RHR_bpm, RHR_baseline_7d_bpm, Body_Battery_wake, sleep_total_min, deep_sleep_min, REM_sleep_min, sleep_score, skin_temp_deviation_C, Training_Readiness, ACWR, yesterday_TSS, yesterday_RPE_1to10, subjective_hunger_VAS_1to10, subjective_mood_1to10, planned_activity_today}",
+    "thresholds": {
+      "required_fields_count": 19,
+      "data_source": "Garmin Connect API (or fitfile parser) + manual hunger/mood/RPE log"
+    },
+    "scientific_basis": "Aggregates every input variable required by rules 1-1 through 5-3; matches the multi-domain monitoring approach recommended by Buchheit 2014 and Düking 2021 (objective HRV+RHR+ subjective wellness).",
+    "sources": [
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3936188/", "title": "Buchheit 2014", "quote": "Combining HR-derived measures with wellness and load metrics provides the most robust monitoring."}
+    ],
+    "confidence": "high"
+  },
+  {
+    "rule_name": "MORNING_BRIEFING_OUTPUT_TEMPLATE",
+    "category": "6_daily_briefing_template",
+    "pseudocode": "morning_output_json = {\n  date,\n  decision_tier: enum[REST,LIGHT,MODERATE,GREEN_LIGHT],\n  duration_cap_min,\n  intensity_cap_zone,\n  intensity_cap_pctMaxHR,\n  fueling: {kcal_target, carb_g, protein_g, fat_g, refeed_flag: bool, diet_break_flag: bool},\n  flags: {plateau, infection_risk, overreaching, hunger_drift},\n  reasoning: [list of triggered rule_names],\n  alerts: [human-readable warnings],\n  one_line_summary: string  // <= 140 chars\n}",
+    "thresholds": {
+      "format": "JSON",
+      "summary_max_chars": 140
+    },
+    "scientific_basis": "Deterministic, machine-readable contract enables downstream automation (calendar event creation, training app sync, meal-plan adjustment).",
+    "sources": [
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5673663/", "title": "Foster Session-RPE", "quote": "Single-number daily prescriptions improve athlete compliance vs ambiguous guidance."}
+    ],
+    "confidence": "high"
+  },
+  {
+    "rule_name": "MORNING_BRIEFING_FALLBACK_LOW_DATA",
+    "category": "6_daily_briefing_template",
+    "pseudocode": "if (HRV_baseline_7d_ms is null OR data_completeness_pct < 60) then force_decision_tier = 'LIGHT' AND set alert = 'Insufficient baseline; defaulting to conservative tier. Wear device for 3 consecutive nights to rebuild baseline.'",
+    "thresholds": {
+      "min_data_completeness_pct": 60,
+      "fallback_tier": "LIGHT",
+      "baseline_rebuild_days": 3
+    },
+    "scientific_basis": "Garmin and Whoop both require 3 nights minimum to compute a valid skin-temperature or HRV baseline; falling back to LIGHT respects the precautionary principle when inputs are unreliable.",
+    "sources": [
+      {"url": "https://www.dcrainmaker.com/2023/12/garmin-wrist-temperature.html", "title": "DC Rainmaker - Garmin Wrist Temperature", "quote": "You'll need to wear the watch for three consecutive nights, because Garmin establishes a baseline."}
+    ],
+    "confidence": "high"
+  },
+  {
+    "rule_name": "WEEKLY_REVIEW_OUTPUT_TEMPLATE",
+    "category": "7_weekly_review_template",
+    "pseudocode": "sunday_review_markdown = {\n  section_1_executive_summary: '3-5 bullets, KPIs vs plan',\n  section_2_body_composition: {weight_EMA_change_kg, weight_EMA_change_pct, target_pct_per_week=[0.5,1.0], compliance_score, plateau_flag},\n  section_3_HRV_RHR_trend: {weekly_mean_lnRMSSD, lnRMSSD_CV, RHR_7d_mean, RHR_28d_baseline, interpretation: enum[STABLE,IMPROVING,DEGRADING]},\n  section_4_training_load: {weekly_TSS, ACWR, ACWR_zone, sessions_breakdown_by_tier, hours_in_Z1Z2 vs Z3Z4Z5},\n  section_5_sleep: {avg_total_min, avg_deep_min, avg_REM_min, consistency_pct},\n  section_6_nutrition: {avg_daily_kcal, deficit_kcal, protein_g_per_kg_mean, refeed_count, diet_break_active},\n  section_7_subjective: {hooper_index_weekly_avg, hunger_VAS_avg, mood_avg, energy_avg},\n  section_8_flags_and_risks: {infection_risk_days, overreaching_days, plateau_days},\n  section_9_next_week_plan: {decision_tier_distribution, planned_TSS, planned_ACWR_target, refeed_plan, diet_break_plan, key_workouts},\n  section_10_one_question_for_user: 'Single most impactful adjustment to consider'\n}",
+    "thresholds": {
+      "target_word_count": 1500,
+      "delivery_day": "Sunday",
+      "delivery_time_local": "20:00"
+    },
+    "scientific_basis": "Mirrors the multi-domain weekly monitoring frameworks used in elite endurance sport (Buchheit 2014, Plews/Laursen 2013); the deterministic 10-section structure supports both human readability and longitudinal extraction for trend modeling.",
+    "sources": [
+      {"url": "https://pubmed.ncbi.nlm.nih.gov/24334285/", "title": "Plews 2014 - Compliance for valid HRV assessment", "quote": "Practitioners should use a minimum of 3 valid HRV data points per week; weekly mean and CV are superior to single-day values."}
+    ],
+    "confidence": "high"
+  },
+  {
+    "rule_name": "WEEKLY_REVIEW_HRV_CV_INTERPRETATION",
+    "category": "7_weekly_review_template",
+    "pseudocode": "compute lnRMSSD_weekly_mean and lnRMSSD_CV = SD/mean*100;  if (mean is rising AND CV is falling) then interpretation='POSITIVE_ADAPTATION'; elif (mean is falling AND CV is rising) then interpretation='MALADAPTATION_RISK'; elif (mean is falling AND CV is falling) then interpretation='NON_FUNCTIONAL_OVERREACHING_SUSPECTED' (escalate to deload)",
+    "thresholds": {
+      "min_valid_readings_per_week": 3,
+      "mean_change_significance_pct": 5,
+      "CV_change_significance_pct": 15
+    },
+    "scientific_basis": "Plews/Laursen elite-triathlete case studies: progressive non-functional overreaching is characterized by both falling mean lnRMSSD AND falling CV (system loses both vagal tone and day-to-day responsivity). Positive adaptation = rising mean with stable-or-falling CV.",
+    "sources": [
+      {"url": "https://pubmed.ncbi.nlm.nih.gov/22367011/", "title": "Plews 2012 - HRV in elite triathletes: variation in variability", "quote": "CV went from large to progressively decreased when the athlete experienced serious illness, with a concomitant reduction in HRV mean."},
+      {"url": "https://hrvtraining.com/tag/coefficient-of-variation/", "title": "HRV Training - CV interpretation", "quote": "Examining both mean and CV is critical; mean rising with CV stable/falling is the classical fitness adaptation signature."}
+    ],
+    "confidence": "medium"
+  },
+  {
+    "rule_name": "WEEKLY_TARGET_FAT_LOSS_RATE_GUARD",
+    "category": "7_weekly_review_template",
+    "pseudocode": "compute weekly_weight_change_pct = (weight_EMA_now - weight_EMA_7d_ago) / weight_EMA_7d_ago * 100;  if weekly_weight_change_pct < -1.0 then flag_aggressive_deficit AND recommend_reduce_deficit_by_200kcal;  if weekly_weight_change_pct > -0.3 for 2 consecutive weeks then evaluate_plateau_protocol",
+    "thresholds": {
+      "weekly_loss_target_pct_min": 0.5,
+      "weekly_loss_target_pct_max": 1.0,
+      "aggressive_deficit_threshold_pct": -1.0,
+      "stall_threshold_pct": -0.3,
+      "stall_consecutive_weeks": 2,
+      "deficit_reduction_kcal": 200
+    },
+    "scientific_basis": "Helms 2014 evidence-based target: 0.5-1.0% body weight/week maximizes fat loss while preserving lean mass. Losses >1%/week disproportionately increase LBM loss and metabolic adaptation; <0.3%/week sustained is the operational plateau definition.",
+    "sources": [
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/", "title": "Helms 2014 Natural Bodybuilding Recommendations", "quote": "Caloric intake should be set at a level that results in bodyweight losses of approximately 0.5 to 1% per week to maximize muscle retention."}
+    ],
+    "confidence": "high"
+  },
+  {
+    "rule_name": "SKIN_TEMP_ILLNESS_PRE_FLAG",
+    "category": "1_daily_training_decision_tree",
+    "pseudocode": "if skin_temp_deviation >= +0.5 C for 1 night AND (RHR_today > RHR_baseline_7d + 3 bpm OR HRV_today < HRV_baseline_7d - 0.5*SD7d) then flag_infection_risk = true AND force_decision_tier = max(decision_tier, 'LIGHT') AND alert_user('Possible pre-symptomatic illness; consider rest if persists')",
+    "thresholds": {
+      "skin_temp_dev_C": 0.5,
+      "RHR_bump_bpm": 3,
+      "HRV_drop_SD": -0.5
+    },
+    "scientific_basis": "Multiple consumer-wearable studies (Fitbit, Oura) demonstrated that combined +0.5 C nighttime skin-temperature elevation plus tachycardia plus HRV drop reliably precedes symptomatic infection (e.g., influenza, COVID) by 24-48 hours.",
+    "sources": [
+      {"url": "https://www.dcrainmaker.com/2023/12/garmin-wrist-temperature.html", "title": "Garmin Wrist Temperature - DC Rainmaker", "quote": "Users were able to see their temperature spike through their Garmin watch when they had COVID, confirming they had a fever."}
+    ],
+    "confidence": "medium"
+  },
+  {
+    "rule_name": "POST_GREEN_LIGHT_RECOVERY_GATE",
+    "category": "1_daily_training_decision_tree",
+    "pseudocode": "if yesterday_tier == 'GREEN_LIGHT' AND yesterday_TSS >= 150:  today_tier_max_allowed = 'LIGHT' UNLESS (HRV_today >= HRV_baseline_7d AND Body_Battery_wake >= 70 AND RPE_yesterday <= 7)",
+    "thresholds": {
+      "yesterday_TSS_trigger": 150,
+      "today_max_tier_default": "LIGHT",
+      "override_HRV_min": "baseline_7d",
+      "override_BB_min": 70,
+      "override_RPE_max": 7
+    },
+    "scientific_basis": "Polarized 80/20 training intensity distribution literature: hard sessions should be followed by easy/recovery days unless parasympathetic reactivation is already complete (Buchheit 2014). Prevents 2-day stacking of HIIT that drives ACWR spikes and non-functional overreaching.",
+    "sources": [
+      {"url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2014.00073/full", "title": "Buchheit 2014 Frontiers Physiology", "quote": "Post-exercise parasympathetic reactivation kinetics are a sensitive measure of training tolerance; full recovery is typically observed within 24-48h after demanding sessions."}
+    ],
+    "confidence": "high"
+  },
+  {
+    "rule_name": "MAX_CONSECUTIVE_DEFICIT_DAYS_HARD_CAP",
+    "category": "3_diet_microtuning",
+    "pseudocode": "if consecutive_deficit_days >= 84 (12 weeks) AND no_diet_break_taken_in_window then mandate_diet_break(duration_days=14) regardless_of_other_signals",
+    "thresholds": {
+      "consecutive_deficit_days_hard_cap": 84,
+      "mandatory_break_duration_days": 14
+    },
+    "scientific_basis": "MATADOR cycle of 14d deficit / 14d maintenance equates to ~50% time in deficit. Even ICECAP (which used a less aggressive 3wk/1wk schedule) found that breaks every ~10-12 weeks attenuated REE adaptation. A 12-week absolute cap is conservative.",
+    "sources": [
+      {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5803575/", "title": "Byrne 2018 MATADOR", "quote": "Intermittent ER attenuated the reduction in resting energy expenditure relative to continuous ER over 16 weeks."},
+      {"url": "https://research-repository.uwa.edu.au/en/publications/continuous-versus-intermittent-dieting-for-fat-loss-and-fat-free-/", "title": "Peos 2021 ICECAP", "quote": "12 weeks of intermittent vs continuous restriction yielded similar fat loss with reduced appetite in the intermittent group."}
+    ],
+    "confidence": "high"
+  },
+  {
+    "rule_name": "SLEEP_DEBT_OVERRIDE",
+    "category": "1_daily_training_decision_tree",
+    "pseudocode": "compute sleep_debt_7d = sum(max(0, 7.0 - total_sleep_hr[day]) for day in last_7_days);  if sleep_debt_7d >= 5 hours then force_decision_tier = max(decision_tier, 'LIGHT') AND cap_duration_min = 60",
+    "thresholds": {
+      "target_sleep_hr": 7.0,
+      "sleep_debt_threshold_hr": 5.0,
+      "lookback_days": 7,
+      "duration_cap_min_on_override": 60
+    },
+    "scientific_basis": "Athlete sleep guidelines recommend 9-10 h for high training loads but 7 h is the general-population minimum; cumulative 5+ hour deficit over 7 days reliably degrades VO2max performance and elevates cortisol per multiple sleep-restriction RCTs.",
+    "sources": [
+      {"url": "https://www.gssiweb.org/sports-science-exchange/article/sse-113-sleep-and-the-elite-athlete", "title": "GSSI - Sleep and the Elite Athlete", "quote": "Sleep restriction impairs performance, increases cortisol, and degrades recovery markers including HRV."}
+    ],
+    "confidence": "high"
+  }
+]

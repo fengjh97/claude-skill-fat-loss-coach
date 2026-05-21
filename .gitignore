@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Personal data — do not commit
+my_data/
+private/
+*.local.json
+morning_*.json
+week_*.json
+!assets/example_input.json
+
+# Garmin data dumps
+garmin_data/
+*.fit
+*.gpx
+*.tcx
+garmin.db
+*.sqlite
+*.sqlite3
+
+# Output / cache
+output/
+.cache/
+*.log

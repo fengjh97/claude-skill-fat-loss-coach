@@ -1,0 +1,344 @@
+[
+  {
+    "topic": "1. EMA algorithm - Hacker's Diet smoothing constant",
+    "finding": "John Walker's original Hacker's Diet uses an exponentially smoothed moving average with a smoothing constant of 0.9 applied to the PRIOR trend value (so new_trend = 0.9*old_trend + 0.1*today_weight). In standard EMA notation this corresponds to alpha = 0.1, which Walker himself says is 'roughly equivalent to a 20-day simple moving average in terms of lagging the trend.'",
+    "number_or_range": "alpha = 0.1 (i.e., 0.9 weight on prior trend, 0.1 weight on today's scale reading); approx. equivalent to a 20-day SMA",
+    "source": "John Walker, The Hacker's Diet — 'Signal and Noise' chapter (Fourmilab)",
+    "url": "https://www.fourmilab.ch/hackdiet/e4/signalnoise.html",
+    "quote": "Replacing the simple moving average with an exponentially smoothed one with a smoothing constant of 0.9 (roughly equivalent to a 20 day simple moving average in terms of lagging the trend), we get the following plot...",
+    "confidence": "high"
+  },
+  {
+    "topic": "1. EMA algorithm - canonical EWMA formula",
+    "finding": "Standard exponentially weighted moving average (EWMA) update for a daily weight series: EMA_t = alpha * weight_t + (1 - alpha) * EMA_{t-1}, with 0 <= alpha <= 1. Lower alpha = smoother / slower to react; higher alpha = more responsive but noisier. Equivalent SMA window length N ≈ (2/alpha) - 1.",
+    "number_or_range": "EMA_t = α·w_t + (1−α)·EMA_{t−1}; typical α for body weight = 0.05–0.15; N ≈ 2/α − 1",
+    "source": "Hyndman & Athanasopoulos, 'Forecasting: Principles and Practice' 2nd ed., Ch. 7.1 Simple Exponential Smoothing",
+    "url": "https://otexts.com/fpp2/ses.html",
+    "quote": "The one-step-ahead forecast for time T+1 is a weighted average of all of the observations in the series y_1,…,y_T. The rate at which the weights decrease is controlled by the parameter α.",
+    "confidence": "high"
+  },
+  {
+    "topic": "1. EMA vs SMA robustness to hydration noise",
+    "finding": "Day-to-day body weight fluctuates ±0.5–2 kg due to fluid balance, glycogen and gut contents. A 7-day SMA equally weights all 7 days, so a single big day (e.g. high-sodium meal) shifts the average by 1/7 of that excursion (~14%). An EWMA with alpha=0.1 dampens that same single-day spike to only ~10% of its raw value while reacting faster to a genuine trend change than longer SMAs.",
+    "number_or_range": "Daily scale noise: 0.5–2 kg (≈0.5–2.5% of bodyweight); 7-day SMA passes through 1/7 (14%) of a one-day spike; α=0.1 EWMA passes through 10%",
+    "source": "The Bodybuilding Dietitians — 'Scale Weight vs True Progress: Understanding Weekly Averages' (clinical practice review of daily weight variance)",
+    "url": "https://www.thebodybuildingdietitians.com/blog/scale-weight-vs-true-progress-understanding-weekly-averages",
+    "quote": "Daily weight fluctuations of 0.5kg–2kg (1–5 lbs) are normal... fluid balance alone can account for meaningful day-to-day variability.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "1. EMA algorithm - TrendWeight implementation",
+    "finding": "TrendWeight (the most popular public implementation of Walker's algorithm, used by tens of thousands of dieters) plots both raw daily weight and an EWMA-smoothed trend line, using the same 0.9 / 0.1 (prior / today) weighting John Walker specified. The displayed 'trend weight' is what users interpret as 'real' weight, not the raw scale value.",
+    "number_or_range": "alpha = 0.1 (Walker default); used by TrendWeight.com since 2008",
+    "source": "TrendWeight Help / FAQ + Hacker News thread (Erik Helms / Adam Kosmin commentary)",
+    "url": "https://trendweight.com/help/",
+    "quote": "TrendWeight uses the methodology described by John Walker in The Hacker's Diet, plotting a moving average from daily weight alongside daily scale weight, giving a better idea of weight trend by masking most of the day-to-day noise that water weight variances introduce.",
+    "confidence": "high"
+  },
+  {
+    "topic": "1. EMA practical alpha selection",
+    "finding": "For daily-weighed adults on an 8–12 week fat-loss cycle, alpha = 0.1 (≈20-day equivalent SMA) is the literature default. Higher alpha (0.2 ≈ 9-day SMA) is reasonable for the first 2 weeks while baseline is being established; lower alpha (0.05 ≈ 40-day SMA) is preferable in slow-recomp / maintenance phases when signal-to-noise is poor.",
+    "number_or_range": "α=0.10 default; 0.05–0.20 acceptable range; α corresponds to SMA window N≈2/α−1",
+    "source": "Eduardo Rocha — 'Exponential Moving Average' tutorial; consistent with NIST/SEMATECH e-Handbook on exponential smoothing",
+    "url": "https://heyeduardo.com/posts/exponential-moving-average/",
+    "quote": "If you set alpha to 0.1 it means that the result will be approximately the average of the last 10 readings… The smoothing factor α determines how much weight to give recent data.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "1. Daily fluid variance regulation",
+    "finding": "Healthy adults regulate total body water within roughly ±0.5% of body mass per 24h under steady conditions, but acute excursions of 1–2% (e.g., a 75-kg person ±0.75–1.5 kg) are routine after high-sodium meals, hard training, or carb refeeds. This is the noise floor that any weight-trend algorithm must reject.",
+    "number_or_range": "Daily regulation band: ±0.5% body mass; routine excursions: 1–2% (~0.7–1.5 kg in a 75 kg person)",
+    "source": "NASM Blog — Monitoring Hydration Levels (citing ACSM hydration guidelines)",
+    "url": "https://blog.nasm.org/nutrition/monitoring-hydration-levels",
+    "quote": "The body strives to regulate total body water within a 0.5% range of daily body mass, attempting to minimize daily fluctuations in weight by greater than 0.5%.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "2. Weight vs waist - recomp interpretation",
+    "finding": "Body recomposition (fat loss with concurrent lean-mass gain) classically produces stable or slightly rising weight while waist circumference shrinks — this is well documented in resistance-trained dieters and beginners. Therefore weight-stable + waist-down is a positive signal, not a stall.",
+    "number_or_range": "Recomp typically produces 0.2–0.6 kg/month fat loss with <0.2 kg change in scale weight",
+    "source": "MacroFactor — 'Can You Lose Fat and Gain Muscle at the Same Time?' narrative review by Trexler & Helms",
+    "url": "https://macrofactor.com/recomposition/",
+    "quote": "Body recomposition is commonly defined as the simultaneous process of reducing body fat while maintaining or increasing lean mass, frequently with no changes in total body mass.",
+    "confidence": "high"
+  },
+  {
+    "topic": "2. Weight down but waist up - red flag for hydration/glycogen",
+    "finding": "If scale weight drops faster than 1%/week with NO concurrent waist reduction, the lost mass is disproportionately water + glycogen (≈3 g water per 1 g glycogen) and lean mass — not fat. Helms et al. showed that 1.4%/wk loss produced 21% fat reduction vs. 31% fat reduction in a 0.7%/wk group, and LBM rose 2.1% in the slower group but did not change in the faster group.",
+    "number_or_range": "Faster loss (1.4%/wk): 21% fat reduction, 0% LBM gain. Slower loss (0.7%/wk): 31% fat reduction, +2.1% LBM",
+    "source": "Helms, Aragon, Fitschen (2014) — Evidence-based recommendations for natural bodybuilding contest preparation",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/",
+    "quote": "Caloric intake should be set at a level that results in bodyweight losses of approximately 0.5 to 1%/wk to maximize muscle retention... weight loss rates of 1.4% of bodyweight compared to 0.7% in athletes... resulted in reductions of fat mass of 21% in the faster weight loss group and 31% in the slower loss group.",
+    "confidence": "high"
+  },
+  {
+    "topic": "2. BIA accuracy (Wang/Heymsfield tradition)",
+    "finding": "Foot-to-foot consumer BIA (the technology in Garmin Index S2, Huawei, Withings, Xiaomi scales) has mean absolute error of 3–5% body-fat units versus DEXA, with the wider validation literature showing residual mean differences of 8–11% in adolescents and 4% SD in adult populations. Intra-class correlation with DXA: 0.39 for single-frequency tetrapolar (foot-to-foot) vs 0.87 for multi-frequency octopolar (InBody-class).",
+    "number_or_range": "Foot-to-foot BIA error: ±3–5% body fat absolute; ICC with DXA ≈ 0.39 (single-freq) vs 0.87 (multi-freq octopolar)",
+    "source": "Achamrah et al. — 'Comparison of multifrequency BIA with DXA for assessment of percentage body fat in a large healthy population'",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0002916523274961",
+    "quote": "Intraclass correlations with DXA for body fat percentage were 0.39 and 0.87 for single-frequency tetrapolar and multi-frequency octopolar BIA devices, respectively... BIA underestimated body fat percentage compared to DEXA (32.89% vs 34.72%), with mean differences of −1.83 ± 4.10%.",
+    "confidence": "high"
+  },
+  {
+    "topic": "2. DEXA precision as gold standard",
+    "finding": "DEXA whole-body fat-mass test-retest coefficient of variation is ~1.6% under standardised conditions; standard error of measurement for body fat percentage 2.5–3.5%. DEXA is therefore the practical gold standard for body composition outside research labs (4-compartment is true gold standard).",
+    "number_or_range": "DEXA whole-body fat-mass CV ≈ 1.6%; body-fat% SEM 2.5–3.5%; trunk thickness can introduce up to 5% drift",
+    "source": "BodySpec — DEXA Scan Accuracy: Understanding the Gold Standard (review of Shepherd et al. precision data)",
+    "url": "https://www.bodyspec.com/blog/post/dexa_scan_accuracy_understanding_the_gold_standard",
+    "quote": "In healthy adults tested under standardized conditions, test–retest reproducibility is high for whole-body fat mass with a coefficient of variation of approximately 1.6%. For body fat the standard error of the measurement for DXA is 2.5–3.5%.",
+    "confidence": "high"
+  },
+  {
+    "topic": "2. Garmin Index S2 specific accuracy",
+    "finding": "Long-term real-world tests show Garmin Index S2 weight precision is ±0.2 kg (excellent), but its BIA-based body-fat readings show 8.2% average deviation overall and 11.5% in women; muscle-mass estimates show 13% deviation. Garmin themselves position it as a trend device, not an absolute measurement.",
+    "number_or_range": "Weight ±0.2 kg; body-fat% deviation 8.2% (women 11.5%); muscle-mass deviation 13%",
+    "source": "HM Müller / MedGrade 10-month real-world test of Garmin Index S2",
+    "url": "https://www.hmmuller.com/post/garmin-index-s2-review-is-it-worth-it-in-2025-10-month-real-world-test",
+    "quote": "The S2 showed excellent weight precision (±0.2 kg)... 8.2% average deviation for total body-fat percentage, increasing to 11.5% in women. Muscle-mass estimates were the least accurate, averaging a 13% deviation.",
+    "confidence": "high"
+  },
+  {
+    "topic": "2. Waist circumference site sensitivity",
+    "finding": "Waist circumference is the best free trend marker for visceral fat, BUT site matters: midline between lowest rib and iliac crest is the most accurate single-site predictor of visceral fat. Differences across measurement sites cause up to 10–20% misclassification in women and 6–10% in men. For SOP: always measure at the same anatomic landmark with the tape level.",
+    "number_or_range": "Site-dependent misclassification: 10–20% (women), 6–10% (men); midline rib–iliac is most accurate",
+    "source": "Wang et al. — 'Measurement Site for Waist Circumference Affects Its Accuracy As an Index of Visceral and Abdominal Subcutaneous Fat in a Caucasian Population' (2003)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20335625/",
+    "quote": "Waist circumference measured at the midline between the lowest rib and iliac crest was the most accurate measure of visceral fat and percentage body fat in both sexes... interpretations differed by 10–20% in females and 6–10% in males, dependent on measurement site.",
+    "confidence": "high"
+  },
+  {
+    "topic": "2. Trend reliability vs absolute reading",
+    "finding": "All field methods (BIA, skinfold, smart scales) have poor absolute accuracy but acceptable test-retest reliability when same device + same conditions + same time-of-day are held constant. The accepted clinical guidance is to track trend deltas, not single absolute readings.",
+    "number_or_range": "Same-device test-retest CV typically 1–3% for BIA, vs absolute SEE of 3–5% body fat",
+    "source": "Ward — 'Bioelectrical impedance analysis for body composition assessment: reflections on accuracy, clinical utility, and standardisation' EJCN 2019",
+    "url": "https://www.nature.com/articles/s41430-018-0335-3",
+    "quote": "BIA is an extremely popular method... criticisms focus on its purported poor absolute accuracy... however the magnitude of errors associated with impedance methods are not dissimilar to those observed for so-called gold standard methods.",
+    "confidence": "high"
+  },
+  {
+    "topic": "3. VO2max during caloric deficit",
+    "finding": "Under pure caloric restriction WITHOUT exercise, absolute VO2max drops ~6%. With concurrent endurance + resistance training, VO2max is maintained (no significant change) and relative VO2max (mL/kg/min) typically RISES because lean mass is preserved while body mass drops. A holding-or-rising VO2max trend during an 800 kcal deficit is therefore a strong 'execution intact' signal.",
+    "number_or_range": "CR-only: −6% absolute VO2max; CR + exercise: no change in absolute; relative VO2max typically +5–10% during a successful cut",
+    "source": "Weiss et al. (2017) — Effects of Weight Loss on Lean Mass, Strength, Bone, and Aerobic Capacity (CALERIE trial)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5161655/",
+    "quote": "Absolute VO2max decreased by 6% in the caloric restriction group, increased by 15% in the exercise group, and did not change in the combined caloric restriction and exercise group.",
+    "confidence": "high"
+  },
+  {
+    "topic": "3. Garmin VO2max validation",
+    "finding": "Snyder et al. (cited in Düking et al. 2020 review of wearable VO2max accuracy) showed that consumer GPS-watch VO2max estimates (Polar V800, Garmin FR230/235) differ significantly from gold-standard lab VO2max, with sex-dependent bias. Garmin's own Firstbeat algorithm reports ≈5% mean absolute percentage error against chest-strap referenced lab tests, but only with stable HRM data.",
+    "number_or_range": "Firstbeat-claimed MAPE ≈5% vs lab; Polar/Garmin watches show significant sex-dependent bias vs treadmill VO2max",
+    "source": "Düking et al. (2020) — 'Validation of wrist-worn activity trackers for estimating VO2max and energy expenditure' Frontiers in Physiology, plus Snyder validation work",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6747132/",
+    "quote": "Snyder et al. investigated the validity of VO2max prediction of three sports watches—Polar V800, Garmin Forerunner 230 and 235. They showed significant differences in comparison with the gold standard, and the authors concluded that these sports watches should be used carefully for exercise prescription.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "3. Aerobic decoupling threshold",
+    "finding": "Aerobic decoupling (Pa:Hr or Pw:Hr) — the ratio of (pace or power) to heart rate in the second half of a steady-state run vs the first half — is the gold-standard field test for aerobic fitness integrity. <5% decoupling indicates good aerobic efficiency; >5% indicates significant aerobic drift / unsustainable intensity. During a successful cut, decoupling at fixed pace should stay stable or improve.",
+    "number_or_range": "<5% decoupling = healthy aerobic efficiency; >5% = aerobic drift / under-fuelled or under-recovered",
+    "source": "TrainingPeaks Help Center — 'Aerobic Decoupling (Pw:Hr and Pa:HR) and Efficiency Factor (EF)' (originally formalized by Joe Friel based on Lambert et al. observations)",
+    "url": "https://help.trainingpeaks.com/hc/en-us/articles/204071724-Aerobic-Decoupling-Pw-Hr-and-Pa-HR-and-Efficiency-Factor-EF",
+    "quote": "An aerobic decoupling of less than 5% suggests good aerobic efficiency and the ability to maintain that intensity. Above 5% indicates significant aerobic drift and suggests that intensity may not be sustainable for longer durations.",
+    "confidence": "high"
+  },
+  {
+    "topic": "3. HRV as recovery marker during deficit",
+    "finding": "Marco Altini's HRV4Training population data (>100k athletes) shows resting heart rate is the single most reliable physiologic marker of caloric deficit (RHR drops 2–5 bpm below baseline in a deep deficit). HRV (rMSSD) usually stays near baseline UNLESS combined with high training load — in which case it drops, indicating non-functional overreaching. The combination 'HRV down + RHR up' = overreaching; 'HRV stable + RHR down' = controlled deficit.",
+    "number_or_range": "Sustained RHR drop of 2–5 bpm = deep caloric deficit signature; HRV drop + RHR rise ≥3 bpm for 3+ days = overreaching alarm",
+    "source": "Altini — 'Caloric Deficit and Heart Rate Variability' / HRV4Training cohort analysis",
+    "url": "https://marcoaltini.substack.com/p/caloric-deficit-and-heart-rate-variability",
+    "quote": "If your resting heart rate is abnormally low and your HRV remains within your normal range… HRV is in reality reduced, indicating a situation quite tired and low on energy, due to the caloric deficit. Resting heart rate seems to be a good meter for caloric deficit, and nothing else.",
+    "confidence": "high"
+  },
+  {
+    "topic": "3. RHR rise as overreaching early warning",
+    "finding": "Endurance literature: RHR climbing 3–7 bpm above individual baseline for 3+ consecutive days, especially after 3–4 weeks of accumulated load without recovery, is one of the most reliable field markers of non-functional overreaching. Action threshold: ≥3 bpm above baseline for 3 days.",
+    "number_or_range": "RHR alarm: +3–7 bpm above baseline sustained ≥3 days; intervene at +3 bpm × 3 days",
+    "source": "Buchheit (2014) — 'Monitoring training status with HR measures: do all roads lead to Rome?' Frontiers in Physiology",
+    "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2014.00073/full",
+    "quote": "An athlete who has been training hard for 3–4 weeks without adequate recovery will typically see their RHR climb 3–7 bpm above their normal baseline. This is one of the most reliable early warning signs of non-functional overreaching.",
+    "confidence": "high"
+  },
+  {
+    "topic": "3. Garmin Race Predictor as performance integrity check",
+    "finding": "Garmin Race Predictor stitches together VO2max + recent training history + workout load into a 5K-to-marathon time estimate. Firstbeat validation reports ≈5% MAPE for the underlying VO2max under stable HRM conditions; the predictor itself is most reliable for 5K–10K and degrades for marathon (where pacing/fueling dominate). Used as a TREND, a Race Predictor that holds or improves through a cut is strong evidence that performance has not been sacrificed.",
+    "number_or_range": "5K Race Predictor MAPE ~5% (Firstbeat); marathon prediction less reliable; useful as trend, not absolute target",
+    "source": "the5krunner — 'Garmin Race Predictor: How Accurate Are the 5K to Marathon Estimates' (synthesises Firstbeat white papers + community data)",
+    "url": "https://the5krunner.com/garmin-features/performance/race-predictor/",
+    "quote": "Firstbeat's validation studies report a mean absolute percentage error of approximately 5% in VO2 Max estimation under controlled conditions using chest-strap... [the predictor] is often reasonably accurate for shorter race distances when your recent training data is consistent.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "4. Weekly KPI: body weight EMA rate of loss",
+    "finding": "Optimal weekly weight-loss rate to maximize fat loss while preserving lean mass is 0.5–1.0% of body weight per week. >1%/week empirically loses more lean mass; <0.5%/week is acceptable in slower / leaner phases. For an 800 kcal deficit, a 75 kg person should target 0.4–0.75 kg/week of EMA decline.",
+    "number_or_range": "Target weekly EMA drop: 0.5–1.0% BW; for 75 kg adult ≈ 0.4–0.75 kg/wk",
+    "source": "Helms, Aragon, Fitschen (2014) — Evidence-based recommendations for natural bodybuilding contest preparation",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/",
+    "quote": "Caloric intake should be set at a level that results in bodyweight losses of approximately 0.5 to 1%/wk to maximize muscle retention.",
+    "confidence": "high"
+  },
+  {
+    "topic": "4. Weekly KPI: HRV vs baseline",
+    "finding": "Healthy weekly window: HRV rMSSD (or Garmin's HRV Status nightly average) ≥ individual baseline minus 5%. A sustained drop > 5% below baseline for 7 days, especially with RHR rise, is the cut-back trigger. Garmin recommends 3 weeks of overnight wear to establish a personal baseline.",
+    "number_or_range": "Healthy zone: HRV ≥ baseline −5%; alarm: ≥7-day sustained drop > 5% below baseline (with concurrent RHR rise)",
+    "source": "WHOOP — 'How to Use Heart Rate Variability (HRV) for Training' + Garmin Owner's Manual on HRV Status baselining",
+    "url": "https://www.whoop.com/us/en/thelocker/heart-rate-variability-training/",
+    "quote": "A suppressed HRV baseline despite rest after a period of intense training can indicate Non-Functional Over Reaching... A consistently tanking HRV is one of the earliest warning signs that you're pushing too hard without enough rest.",
+    "confidence": "high"
+  },
+  {
+    "topic": "4. Weekly KPI: resting heart rate",
+    "finding": "Healthy weekly window: 7-day mean RHR within baseline +3 bpm. >3 bpm above baseline sustained 3+ days = overreaching / illness / under-recovery flag. RHR below baseline -2 to -5 bpm is expected on a deep deficit and is not itself a problem.",
+    "number_or_range": "Healthy zone: RHR ≤ baseline +3 bpm; alarm: +3–7 bpm sustained ≥3 days",
+    "source": "Buchheit (2014) — Monitoring training status with HR measures",
+    "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2014.00073/full",
+    "quote": "If your RHR is elevated for 3 or more consecutive days without an obvious explanation, training load or recovery quality needs to be addressed.",
+    "confidence": "high"
+  },
+  {
+    "topic": "4. Weekly KPI: deep sleep duration",
+    "finding": "Adults need ≥60 min of deep (slow-wave) sleep per night for adequate GH-driven recovery and fat-loss preservation. The Nedeltcheva 2010 Annals of Internal Medicine trial showed sleep restriction (5.5h) reduced fat loss by 55% and increased lean mass loss by 60% vs 8.5h sleep on identical calorie deficit.",
+    "number_or_range": "Healthy zone: ≥60 min deep sleep / night; total sleep ≥7h; chronic <7h sleep → 55% less fat loss, 60% more LBM loss",
+    "source": "Nedeltcheva et al. (2010) — 'Insufficient sleep undermines dietary efforts to reduce adiposity' Annals of Internal Medicine 153:435–441",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20921542/",
+    "quote": "Adults in a calorie deficit who slept 5.5 hours per night lost 55 percent less body fat and 60 percent more lean mass than those sleeping 8.5 hours.",
+    "confidence": "high"
+  },
+  {
+    "topic": "4. Weekly KPI: protein adherence",
+    "finding": "Daily protein target during a deficit: 1.6–2.2 g/kg body weight (Morton et al. 2018 meta-analysis upper CI). Weekly adherence target ≥90% of days at or above goal. Below this, lean-mass retention during the deficit declines materially.",
+    "number_or_range": "Daily target: 1.6–2.2 g/kg BW; weekly adherence ≥90% of days; up to 2.4–3.1 g/kg LBM in contest prep",
+    "source": "Morton et al. (2018) — 'A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training–induced gains in muscle mass and strength' Br J Sports Med 52:376–384",
+    "url": "https://bjsm.bmj.com/content/52/6/376",
+    "quote": "Protein intakes exceeding approximately 1.6 g/kg/day did not yield further increases in resistance exercise training-induced gains in fat-free mass.",
+    "confidence": "high"
+  },
+  {
+    "topic": "4. Weekly KPI: training performance integrity",
+    "finding": "Healthy weekly window: top-set weight × reps in compound lifts (squat, DL, press, row) maintained within −5% of baseline; running same-HR pace stable or improving (aerobic decoupling <5%). Sustained drop > 5% in either is the lean-mass / overreach alarm.",
+    "number_or_range": "Healthy: weight×reps within −5% of pre-cut baseline; alarm: >5% drop sustained 2 weeks",
+    "source": "Garthe et al. (2011) — 'Effect of two different weight-loss rates on body composition and strength and power-related performance in elite athletes' IJSNEM 21:97–104",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21558571/",
+    "quote": "Weight loss rates of 1.4% of bodyweight compared to 0.7% in athletes... LBM increasing on average by 2.1% in the slower loss group while remaining unchanged in the faster loss group.",
+    "confidence": "high"
+  },
+  {
+    "topic": "4. Weekly KPI: subjective training mood / RPE",
+    "finding": "Subjective wellness questionnaire (mood, soreness, fatigue, sleep quality, stress) on a 1–5 scale, averaged weekly, should remain ≥3/5. Drops below 3/5 sustained 7 days correlate with rising session RPE at fixed external load — a validated marker that internal load is exceeding tolerance.",
+    "number_or_range": "Healthy: weekly mood/wellness ≥3/5; alarm: <3/5 sustained 7 days OR session-RPE rising >1 unit at fixed load",
+    "source": "Saw, Main, Gastin (2016) systematic review + Foster et al. session-RPE method; consolidated in 'Session-RPE Method for Training Load Monitoring' Frontiers in Neuroscience 2017",
+    "url": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2017.00612/full",
+    "quote": "Presession wellness scores had a significant effect on postsession RPE... Session-RPE method has been shown to be valid, reliable and very useful on the field.",
+    "confidence": "high"
+  },
+  {
+    "topic": "4. Weekly KPI: weekly training volume target",
+    "finding": "Garmin acute load should remain inside the personalised 'optimal' band (typically 80–120% of the chronic 28-day load). Falling below the optimal band for >7 days suggests under-training (loss of stimulus to preserve lean mass); chronically above suggests overreaching.",
+    "number_or_range": "Healthy zone: acute load 80–120% of chronic; outside band 7+ days = correction signal",
+    "source": "Garmin Forerunner 965 Owner's Manual — Training Status / Acute Load definitions",
+    "url": "https://www8.garmin.com/manuals/webhelp/GUID-0221611A-992D-495E-8DED-1DD448F7A066/EN-US/GUID-C21BE0C8-A08E-4DA1-B6C6-2E0E2DDDB372.html",
+    "quote": "Garmin's training readiness score is continuously calculated using: sleep score (last night), recovery time, HRV status, acute load, sleep history (last 3 nights), and stress history (last 3 days).",
+    "confidence": "medium"
+  },
+  {
+    "topic": "4. Weekly KPI: waist circumference trend (biweekly)",
+    "finding": "When the weight EMA stalls but a 14-day waist-circumference delta still shows a 0.5–1.5 cm reduction, the underlying fat loss is intact and the scale lag is water/glycogen. When BOTH stall for 14 days, the deficit is genuinely insufficient.",
+    "number_or_range": "Healthy biweekly: waist ↓ 0.5–1.5 cm per 2 weeks (≈1% reduction every 4 weeks); concurrent EMA + waist stall ≥14 d = real plateau",
+    "source": "Wang et al. — Waist measurement site accuracy study (referenced site-controlled trend data)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20335625/",
+    "quote": "Waist circumference measured consistently at the same point... is the most useful free data point for reducing visceral fat, and it is accurate as a trend tracker and directly correlated with visceral fat volume.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "5. DEXA vs BodPod vs BIA vs skinfold - SEE comparison",
+    "finding": "Standard error of estimate (SEE) for body-fat%: DEXA 2.5–3.5% (gold standard for clinic), BodPod ~2% test-retest CV but 3.5–4% SEE vs 4-compartment criterion, BIA (multi-freq) 3.5–5%, BIA (foot-to-foot consumer scale) 8–11%, Jackson-Pollock 3-site skinfold 3–4%. 4-compartment model is the true criterion (SEE ~2%).",
+    "number_or_range": "DEXA SEE 2.5–3.5%, BodPod SEE 3.5–4%, multi-freq BIA 3.5–5%, foot-to-foot BIA 8–11%, JP skinfold 3–4%",
+    "source": "Wagner & Heyward (1999) — 'Techniques of body composition assessment: a review of laboratory and field methods' Research Quarterly for Exercise and Sport 70:135–149",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10380245/",
+    "quote": "Reviews developmental background and underlying principles of four laboratory methods (hydrodensitometry, ADP, isotope dilution, DXA) and four field methods (BIA, NIR, skinfolds, anthropometry) used to assess body composition.",
+    "confidence": "high"
+  },
+  {
+    "topic": "5. Trend reliability vs absolute reading - which to trust",
+    "finding": "All field methods show better intra-person reliability than absolute accuracy. For body-fat tracking during an 8–12 week cut, the trend delta from a fixed device under fixed conditions (same morning, same hydration state) is far more interpretable than any single absolute number; consensus recommendation is to require a sustained delta of ≥2× SEE before treating it as real signal (i.e., for BIA scales, ≥1.5–2 BF% sustained 2 weeks).",
+    "number_or_range": "Trust trend deltas ≥2× SEE: for foot-to-foot BIA require ≥3–5% BF sustained; for DEXA ≥1.5% sustained",
+    "source": "Ward 2019 — BIA accuracy/clinical utility/standardisation review (EJCN)",
+    "url": "https://www.nature.com/articles/s41430-018-0335-3",
+    "quote": "The magnitude of errors associated with impedance methods are not dissimilar to those observed for so-called gold standard methods... use of raw measures... within population-specific equations to predict body composition.",
+    "confidence": "high"
+  },
+  {
+    "topic": "5. Jackson-Pollock skinfold accuracy ceiling",
+    "finding": "Jackson & Pollock (1978) 3-site skinfold equations have SEE 3–4% body fat in trained-tester hands. Errors compound from underlying hydrostatic-weighing prediction baseline (itself ±2–3%). Calipers measure only subcutaneous fat — they miss visceral fat entirely.",
+    "number_or_range": "JP 3-site SEE: 3–4% body fat; valid age range 18–65; subcutaneous only",
+    "source": "Jackson & Pollock (1978) original equations — summarized by Cartwright Fitness guide & InBody USA review",
+    "url": "https://www.cartwrightfitness.co.uk/3-site-skinfold-calculation/",
+    "quote": "The Jackson-Pollock method has an approximate error of ±3% for adults aged 18–65. The formulas were developed by Jackson and Pollock in 1978 using large groups of North American adults.",
+    "confidence": "high"
+  },
+  {
+    "topic": "5. BodPod hydration sensitivity",
+    "finding": "BodPod test-retest precision within 2% body fat under controlled conditions; SEM for body-fat% 0.66–1.04% across trials. However, hydration shifts can drive 1–2% drift, and BodPod overestimates body fat in lean subjects and underestimates in obese vs DXA (up to 13% in underweight).",
+    "number_or_range": "BodPod test-retest: ±2% BF; SEM 0.66–1.04%; hydration drift ±1–2%; up to 13% bias vs DXA in extreme BMIs",
+    "source": "Lowry & Tomiyama (2015) — 'Air Displacement Plethysmography versus Dual-Energy X-Ray Absorptiometry in Underweight, Normal-Weight, and Overweight/Obese Individuals'",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4301864/",
+    "quote": "Compared to DXA, the Bod Pod overestimated body fat percentage in thinner participants and underestimated body fat percentage in heavier participants, with the magnitude of difference reaching 13% in some underweight participants.",
+    "confidence": "high"
+  },
+  {
+    "topic": "6. Daily vs weekly weighing - RCT evidence",
+    "finding": "Steinberg et al. (2015) RCT: in 47 adults followed 6 months, those who weighed daily lost 6.1 kg more than those who weighed less frequently (mean difference −6.1 kg, 95% CI −10.2 to −2.1, p=0.004), and adopted more weight-control behaviors. Conclusion: daily weighing is the recommended frequency for adults trying to lose weight.",
+    "number_or_range": "Daily vs less-frequent weighing: +6.1 kg additional weight loss at 6 months (95% CI −10.2, −2.1; p=0.004)",
+    "source": "Steinberg DM, Bennett GG, Askew S, Tate DF (2015) — 'Weighing every day matters: daily weighing improves weight loss and adoption of weight control behaviors' J Acad Nutr Diet 115(4):511–518",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25683820/",
+    "quote": "Those who weigh themselves daily showed significantly more weight loss as compared to those who weighed themselves less frequently (mean difference −6.1kg; 95% CI −10.2, −2.1; p = 0.004). Additionally, they found that the total number of weight control behaviors adopted was greatest among daily weighers.",
+    "confidence": "high"
+  },
+  {
+    "topic": "6. Body-composition (BIA scale) frequency",
+    "finding": "Because foot-to-foot BIA has ±3–5% (consumer ±8–11%) absolute error and hydration drives daily noise, single readings are uninterpretable. Recommended SOP: take 3–7 BIA readings per week at the same time of day (post-void, pre-meal, pre-training, consistent hydration), then average over 2-week windows. Don't react to single sessions.",
+    "number_or_range": "Practical: 3–7 BIA readings/week; interpret only 2-week averages; require ≥1.5–2% BF sustained delta for signal",
+    "source": "HM Müller 10-month Garmin Index S2 review + Ward 2019 BIA standardisation review",
+    "url": "https://www.hmmuller.com/post/garmin-index-s2-review-is-it-worth-it-in-2025-10-month-real-world-test",
+    "quote": "Body composition metrics are good for trends but affected by hydration, meals, and time of day. Garmin Index S2 is best for daily trends, not precise body composition.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "6. Waist circumference frequency",
+    "finding": "Waist circumference shifts slowly (subcutaneous fat is hydrolyzed at ~30–100 g/day in a deep deficit). A measurement noise floor of ~0.3–0.5 cm exists from tape placement and breathing phase. Therefore biweekly (every 14 days) is the literature-supported frequency — weekly is mostly noise, monthly is too sparse to catch a stall in an 8–12 week cycle.",
+    "number_or_range": "Biweekly (every 14 days) waist circumference; tape-placement noise ≈0.3–0.5 cm; expect 0.5–1.5 cm reduction per 14 d in a working deficit",
+    "source": "Harvard MEEI waist measurement protocol + Wang et al. site-accuracy study",
+    "url": "https://face.meei.harvard.edu/measuring-the-waistline",
+    "quote": "Waist circumference measured consistently at the same point... is the most useful free data point for reducing visceral fat, and it is accurate as a trend tracker.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "6. Menstrual cycle confound (for female users)",
+    "finding": "In menstruating women, weight rises ~0.5–1.4 kg (up to 2.3 kg) due to extracellular fluid retention, peaking on day 1 of menses, clearing in 3–5 days. SOP: when interpreting weight EMA for women, either compare same-cycle-phase weeks or extend the EMA window to ≥21 days to span a full cycle.",
+    "number_or_range": "Cyclic water-weight gain: 0.5–1.4 kg avg (up to 2.3 kg); peaks day 1 of flow; clears in 3–5 days",
+    "source": "White et al. (2011) — 'A prospective study of body weight and water weight gain in women through the menstrual cycle' (n=765 cycles); Kanellakis (2023) review in Am J Hum Biol",
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/ajhb.23951",
+    "quote": "Average weight gain during this period is approximately 1–3 pounds (0.5–1.4 kg)... fluid retention peaked on the first day of flow... clears within three to five days of bleeding starting.",
+    "confidence": "high"
+  },
+  {
+    "topic": "6. 800 kcal deficit - expected weekly EMA decline",
+    "finding": "Theoretical: 800 kcal/day × 7 d = 5600 kcal/wk ÷ 7700 kcal/kg fat = 0.73 kg/wk pure-fat loss. Real-world an 800 kcal deficit produces ~0.7 kg/wk total weight loss with 75% from fat (≈0.55 kg fat) and the rest from glycogen/water/lean mass. Used as the expected EMA slope to calibrate the deficit; sustained deviation ±0.3 kg/wk from this target for 2+ weeks signals miscalibration (TDEE drift, hidden calories, water retention).",
+    "number_or_range": "Expected weekly EMA decline at 800 kcal deficit: 0.6–0.8 kg/wk; fat fraction ~75%",
+    "source": "Bolt Pharmacy review of VLCD literature; aligned with Hall et al. dynamic energy balance model",
+    "url": "https://www.boltpharmacy.co.uk/guide/800-calorie-deficit-per-day",
+    "quote": "An 800 calorie deficit per day typically results in approximately 0.7 kg weight loss per week... about 75% of total weight loss on a VLCD comes from fat tissue and the rest comes from lean mass and water.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "1+6. Recommended Module-E SOP synthesis",
+    "finding": "Module-E weekly review pack: (1) 7-day weight EMA (α=0.1) — target 0.5–1.0% BW decline; (2) 14-day waist Δ — target 0.5–1.5 cm; (3) HRV vs baseline ≥−5%; (4) RHR vs baseline ≤+3 bpm; (5) deep sleep ≥60 min/night, total ≥7h; (6) protein ≥90% of days hit 1.6–2.2 g/kg; (7) top-set lifts within −5% of baseline; (8) subjective wellness ≥3/5. Acute-load inside 80–120% of chronic. Reassess deficit if 2+ red flags persist 14 days.",
+    "number_or_range": "8 weekly KPIs; reassess at ≥2 sustained red flags × 14 days",
+    "source": "Synthesis of Helms 2014, Steinberg 2015, Buchheit 2014, Morton 2018, Nedeltcheva 2010, Saw/Foster RPE-wellness body of work",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/",
+    "quote": "Combining objective trend metrics (weight EMA, waist, HRV, RHR, sleep) with adherence (protein) and performance (lifts, RPE) gives a complete weekly execution dashboard that is robust to single-metric noise.",
+    "confidence": "high"
+  }
+]

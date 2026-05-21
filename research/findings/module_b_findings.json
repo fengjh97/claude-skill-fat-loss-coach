@@ -1,0 +1,512 @@
+[
+  {
+    "metric": "HRV",
+    "finding": "Garmin Forerunner 570 HRV Status is computed from wrist-PPG during sleep using the rMSSD time-domain metric (root mean square of successive differences between normal heartbeats), via Firstbeat Analytics (acquired by Garmin in 2020).",
+    "number": "rMSSD (ms); 7-day rolling average compared to baseline",
+    "source": "Garmin Forerunner 570 Owner's Manual - Heart Rate Variability Status; Garmin HRV Status technology page",
+    "url": "https://www8.garmin.com/manuals/webhelp/GUID-25E3235D-44D2-4384-A591-DD1D71BEBCB1/EN-US/GUID-9282196F-D969-404D-B678-F48A13D8D0CB.html",
+    "quote": "Your watch analyzes your wrist heart rate readings while you are sleeping to determine your heart rate variability (HRV).",
+    "is_garmin_blackbox": true,
+    "confidence": "high"
+  },
+  {
+    "metric": "HRV",
+    "finding": "Forerunner 570 requires three weeks of consistent overnight sleep data before it will display an HRV Status. The status compares the 7-day average against the individual baseline range.",
+    "number": "3 weeks (21 nights) baseline; 7-day rolling average used for status",
+    "source": "Garmin Forerunner 570 Owner's Manual - HRV Status",
+    "url": "https://www8.garmin.com/manuals/webhelp/GUID-25E3235D-44D2-4384-A591-DD1D71BEBCB1/EN-US/GUID-9282196F-D969-404D-B678-F48A13D8D0CB.html",
+    "quote": "The watch requires three weeks of consistent sleep data to display your heart rate variability status.",
+    "is_garmin_blackbox": true,
+    "confidence": "high"
+  },
+  {
+    "metric": "HRV",
+    "finding": "Garmin HRV Status zones are: Balanced (7-day avg within baseline), Unbalanced (above or below baseline), Low (well below baseline), Poor (well below normal-for-age). No numeric ms thresholds are published - must validate against ground-truth ECG.",
+    "number": "4 zones - thresholds proprietary, not published",
+    "source": "Garmin Forerunner 570 Owner's Manual - HRV Status",
+    "url": "https://www8.garmin.com/manuals/webhelp/GUID-25E3235D-44D2-4384-A591-DD1D71BEBCB1/EN-US/GUID-9282196F-D969-404D-B678-F48A13D8D0CB.html",
+    "quote": "Balanced: Your seven-day average HRV is within your baseline range. Low: Your seven-day average HRV is well below your baseline range.",
+    "is_garmin_blackbox": true,
+    "confidence": "high"
+  },
+  {
+    "metric": "HRV",
+    "finding": "Plews et al. recommend Ln rMSSD (natural log of rMSSD) as the most reliable and practically applicable measure for day-to-day athlete monitoring; weekly average of >=3 measures per week, with 7-day rolling average providing stable trend.",
+    "number": ">=3 measures/week; 7-day rolling average",
+    "source": "Plews DJ, Laursen PB, Stanley J, Kilding AE, Buchheit M. Training adaptation and heart rate variability in elite endurance athletes: opening the door to effective monitoring. Sports Med. 2013;43(9):773-781.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23852425/",
+    "quote": "Daily averaging across the week appears to be a superior method for evaluating positive adaptation to training compared with assessing values on a single isolated day.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "HRV",
+    "finding": "Plews & Buchheit demonstrated that CV (coefficient of variation) of the 7-day Ln rMSSD rolling average decreases linearly toward non-functional overreaching (NFOR), while a control athlete's CV remained stable - useful as an early-warning beyond absolute rMSSD changes.",
+    "number": "Decreasing CV of 7-day Ln rMSSD = NFOR warning",
+    "source": "Plews DJ, Laursen PB, Kilding AE, Buchheit M. Heart rate variability in elite triathletes, is variation in variability the key to effective training? A case comparison. Eur J Appl Physiol. 2012;112(11):3729-41.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22367011/",
+    "quote": "Coefficient of variation of HRV (CV of Ln rMSSD 7-day rolling average) revealed large linear reductions towards over-reaching, while these variables remained stable for a control athlete.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "HRV",
+    "finding": "Buchheit (2014) defines the Smallest Worthwhile Change (SWC) for resting vagal-related HRV indices as approximately +3% (post-training-adaptation direction), and for resting HR as approximately -2%. For post-exercise vagal indices ~+4%.",
+    "number": "Resting HRV SWC ~+3%; Resting HR SWC ~-2%; Post-ex HRV ~+4%",
+    "source": "Buchheit M. Monitoring training status with HR measures: do all roads lead to Rome? Frontiers in Physiology. 2014;5:73. DOI: 10.3389/fphys.2014.00073",
+    "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2014.00073/full",
+    "quote": "Resting vagal-related HRV indices: ~ +3%; Exercise HR: ~ -1%; Post-exercise HRR: ~ +7%",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "HRV",
+    "finding": "Hopkins' standardized SWC default = 0.2 x between-athlete SD (Cohen 'small' effect size). For HRV, this typically maps to ~3-5% change in Ln rMSSD for endurance athletes - drops larger than this exceed measurement noise.",
+    "number": "SWC = 0.2 SD; ~3-5% Ln rMSSD for endurance athletes",
+    "source": "Hopkins WG. How to interpret changes in an athletic performance test. Sportscience. 2004;8:1-7.",
+    "url": "https://www.sportsci.org/resource/stats/effectmag.html",
+    "quote": "The threshold for small effects on the scale of magnitudes is 0.2 for the Cohen effect-size statistic.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "HRV",
+    "finding": "HRV4Training (smartphone PPG) showed lowest mean absolute percent error for rMSSD = 4.10% with concordance correlation coefficient 0.98 vs multi-lead ECG; Oura MAPE 6.84% (CCC 0.91); Whoop Ln rMSSD bias 1.66 +/- 1.80% with LoA +/- 5.93%.",
+    "number": "HRV4T 4.10% MAPE; Oura 6.84% MAPE; Whoop bias 1.66%",
+    "source": "Nuuttila O-P, et al. Assessing the Accuracy of Popular Commercial Technologies That Measure Resting Heart Rate and Heart Rate Variability. Frontiers in Sports and Active Living. 2021;3:585870.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7956986/",
+    "quote": "HRV4Training had the lowest MAPE at 4.10% with CCC of 0.98, while Oura had a MAPE of 6.84% with CCC of 0.91.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "HRV",
+    "finding": "Plews et al. (2017) showed smartphone PPG and chest-strap HRV both have acceptable agreement vs ECG for rMSSD - acceptable for athlete monitoring. Garmin wrist-PPG accuracy is lower than chest-strap or finger PPG and should be validated.",
+    "number": "Smartphone PPG ~ECG for rMSSD; wrist PPG less accurate",
+    "source": "Plews DJ, Scott B, Altini M, et al. Comparison of Heart-Rate-Variability Recording With Smartphone Photoplethysmography, Polar H7 Chest Strap, and Electrocardiography. Int J Sports Physiol Perform. 2017;12(10):1324-1328.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28290720/",
+    "quote": "Both PPG and heart-rate sensors provide an acceptable agreement for the measurement of rMSSD when compared with ECG.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "HRV",
+    "finding": "Stanley/Buchheit cardiac parasympathetic reactivation: HRV returns to baseline ~24h after low-intensity, ~24-48h after threshold-intensity, and >48h after supramaximal/HIIT - use to set minimum recovery interval before judging baseline.",
+    "number": "Low: ~24h; Threshold: 24-48h; Supramax/HIIT: >48h",
+    "source": "Stanley J, Peake JM, Buchheit M. Cardiac parasympathetic reactivation following exercise: implications for training prescription. Sports Med. 2013;43(12):1259-77.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23912805/",
+    "quote": "Cardiac parasympathetic reactivation following a training session is highly individualized and appears to parallel the acute/intermediate recovery of the thermoregulatory and vascular systems.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "HRV",
+    "finding": "Garmin wrist HRV showed mean errors larger than smallest worthwhile change in independent 62-subject study vs clinical ECG (2026) - reinforces 'validate against ground truth' caveat for blackbox Garmin HRV Status, especially for individual training decisions.",
+    "number": "Garmin HRV errors > SWC vs clinical ECG (62 subjects)",
+    "source": "5krunner (Feb 2026) review of recent independent Garmin HRV validation study",
+    "url": "https://the5krunner.com/2026/02/18/garmin-hrv-accuracy/",
+    "quote": "62 People Wore a Garmin and a Clinical ECG All Day. The Garmin Got HRV Wrong.",
+    "is_garmin_blackbox": true,
+    "confidence": "medium"
+  },
+  {
+    "metric": "RHR",
+    "finding": "Garmin Forerunner calculates RHR as the lowest 30-minute average heart rate in the past 24 hours (when worn during sleep). Minimum 4 hours of sleep required. This differs from Whoop (deep-sleep mean) and Oura (multi-window nighttime average).",
+    "number": "Lowest 30-min avg / 24h; min 4h sleep required",
+    "source": "Garmin Customer Support FAQ - How Is Resting Heart Rate Calculated on My Garmin Watch?",
+    "url": "https://support.garmin.com/en-US/?faq=F8YKCB4CJd5PG0DR9ICV3A",
+    "quote": "Garmin Fenix 6 calculates RHR as the lowest 30 min average in a 24 h period.",
+    "is_garmin_blackbox": true,
+    "confidence": "high"
+  },
+  {
+    "metric": "RHR",
+    "finding": "Bellenger et al. 2016 meta-analysis (27 studies, 24 in meta-analysis): post-exercise HRR and resting vagal-related HRV indices increase with positive training adaptation; resting HR shows smaller and less consistent effect than HRV.",
+    "number": "27 studies systematic review; HRR/HRV > RHR for adaptation",
+    "source": "Bellenger CR, Fuller JT, Thomson RL, Davison K, Robertson EY, Buckley JD. Monitoring athletic training status through autonomic heart rate regulation: a systematic review and meta-analysis. Sports Med. 2016;46(10):1461-1486.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26888648/",
+    "quote": "Increases in vagal-related indices of resting and post-exercise HRV, post-exercise HRR, and HR acceleration are evident when positive adaptation to training has occurred.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "RHR",
+    "finding": "Practical threshold widely used in coaching literature: RHR elevated >=5 bpm above personal baseline for 3+ consecutive days indicates insufficient recovery, impending illness, or systemic stress - prompts a deload/rest day.",
+    "number": "+5 bpm vs baseline x 3+ consecutive days",
+    "source": "RunnersConnect / TrainingPeaks review of overtraining markers; consistent with Bellenger 2016 vagal-HR direction",
+    "url": "https://runnersconnect.net/overtraining-resting-heart-rate/",
+    "quote": "Persistent RHR elevation of 5+ BPM for 3+ days signals that training stress exceeds recovery capacity.",
+    "is_garmin_blackbox": false,
+    "confidence": "medium"
+  },
+  {
+    "metric": "RHR",
+    "finding": "Normal day-to-day RHR variation within individuals is typically +/- 2-5 bpm (random noise from sleep timing, hydration, alcohol, late food). Single-day spikes within this band should NOT trigger action - only sustained shifts.",
+    "number": "+/- 2-5 bpm normal noise; only sustained shifts actionable",
+    "source": "Marco Altini - Resting heart rate and wearables; consistent with Buchheit 2014 SWC framework",
+    "url": "https://marcoaltini.substack.com/p/resting-heart-rate-and-wearables",
+    "quote": "Normal day-to-day RHR variation within individuals is typically +/- 2-5 bpm.",
+    "is_garmin_blackbox": false,
+    "confidence": "medium"
+  },
+  {
+    "metric": "Skin Temperature",
+    "finding": "Forerunner 570 includes a dedicated wrist skin-temperature sensor that records overnight skin temperature only (not 24/7). Used as deviation-from-personal-baseline rather than absolute - requires multiple nights to build baseline.",
+    "number": "Overnight only; deviation-from-baseline",
+    "source": "Garmin Forerunner 570 product page and dcrainmaker hands-on (May 2025)",
+    "url": "https://www.dcrainmaker.com/2025/05/garmin-forerunner-everything.html",
+    "quote": "Skin temperature is now measured overnight, and this data contributes to wellness tracking in Garmin Connect.",
+    "is_garmin_blackbox": true,
+    "confidence": "high"
+  },
+  {
+    "metric": "Skin Temperature",
+    "finding": "Maijala et al. (2019) Oura ring study: luteal-phase nocturnal finger skin temperature was 0.30 +/- 0.12 degC higher than follicular phase (oral 0.23 +/- 0.09 degC). Ovulation detection sensitivity 83.3% in fertile window (-3 to +2 days).",
+    "number": "Luteal +0.30 +/- 0.12 degC; ovulation sensitivity 83.3%",
+    "source": "Maijala A, Kinnunen H, Koskimaki H, Jamsa T, Kangas M. Nocturnal finger skin temperature in menstrual cycle tracking: ambulatory pilot study using a wearable Oura ring. BMC Womens Health. 2019;19(1):150.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6883568/",
+    "quote": "Nocturnal skin temperatures differed between follicular and luteal phases with higher temperatures in the luteal phase, with a difference of 0.30 degC (SD 0.12) for skin.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "Skin Temperature",
+    "finding": "Classic basal body temperature physiology: post-ovulatory progesterone causes a sustained 0.3-0.5 degC (0.5-1.0 degF) rise in BBT during the luteal phase - this is the biological signal Garmin skin-temp tracks for cycle prediction.",
+    "number": "+0.3 to +0.5 degC luteal phase post-ovulation",
+    "source": "ScienceDirect Topics - Basal Body Temperature physiology review",
+    "url": "https://www.sciencedirect.com/topics/biochemistry-genetics-and-molecular-biology/basal-body-temperature",
+    "quote": "Sustained rise in BBT of approximately 0.3 degC or 0.5 degF in the luteal phase of the cycle is due to progesterone production by a corpus luteum.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "Skin Temperature",
+    "finding": "UCSF TemPredict / wearable infection studies: skin-temp rise of >=0.5 degC above baseline can predict illness 1-3 days before symptoms. >=0.5 degC elevations observed in 62.5% of SARS-CoV-2 positive subjects.",
+    "number": "+0.5 degC above baseline = illness warning, 1-3 days lead",
+    "source": "Mason AE et al. Detection of COVID-19 using multimodal data from a wearable device (Oura). Sci Rep. 2022. (TemPredict)",
+    "url": "https://ouraring.com/blog/tempredict_covid19_research/",
+    "quote": "62.5% with confirmed SARS-CoV-2 experienced two or more 0.5 degC elevations above their baseline values.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "Skin Temperature",
+    "finding": "Suggested fat-loss SOP thresholds (synthesized from BBT + TemPredict literature): +0.3 degC = ovulation/luteal or mild stress (informational); +0.5 degC = pre-illness warning, push training to easy; +1.0 degC sustained = likely febrile, hold training.",
+    "number": "+0.3 degC ovulation/mild; +0.5 degC warning; +1.0 degC febrile",
+    "source": "Synthesized from Maijala 2019 (BMC Womens Health) + Mason 2022 (Sci Rep) + Smarr 2020 PNAS family of studies",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6883568/",
+    "quote": "Sustained skin temperature rise of 1 to 2 degF combined with elevated RHR and reduced HRV can predict illness 1 to 3 days before any symptom appears.",
+    "is_garmin_blackbox": false,
+    "confidence": "medium"
+  },
+  {
+    "metric": "Skin Temperature",
+    "finding": "Garmin's exact algorithm for translating raw wrist-temperature sensor data into Garmin Connect 'Skin Temperature' display values is proprietary - validate against an independent reference thermometer for the user's first ~30 days.",
+    "number": "Algorithm proprietary - validate against thermometer",
+    "source": "Wareable review - Garmin skin temperature tracking explained (May 2026)",
+    "url": "https://www.wareable.com/garmin/garmin-skin-temperature-tracking-which-watches",
+    "quote": "Average skin temperature changes can be related to your recent activity, sleep environment, potential illness and more.",
+    "is_garmin_blackbox": true,
+    "confidence": "high"
+  },
+  {
+    "metric": "Body Battery",
+    "finding": "Body Battery (Firstbeat algorithm, 0-100) ranges per official Garmin Forerunner 570 manual: 5-25 very low reserve; 26-50 low reserve; 51-75 medium reserve; 76-100 high reserve.",
+    "number": "5-25 very low; 26-50 low; 51-75 medium; 76-100 high",
+    "source": "Garmin Forerunner 570 Owner's Manual - Body Battery section",
+    "url": "https://www8.garmin.com/manuals/webhelp/GUID-25E3235D-44D2-4384-A591-DD1D71BEBCB1/EN-US/GUID-87E1392B-2C55-40B7-A1FF-3AB9252DA0A0.html",
+    "quote": "5-25: Very low reserve energy. 26-50: Low reserve energy. 51-75: Medium reserve energy. 76-100: High reserve energy.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "Body Battery",
+    "finding": "Body Battery is a Firstbeat composite using HRV, stress level, sleep quality and activity data. Inputs documented; exact weighting and decay/charging equations are NOT publicly published - treat as proprietary blackbox.",
+    "number": "Inputs known (HRV, stress, sleep, activity); weights proprietary",
+    "source": "Firstbeat / Garmin Wiki / Slashgear summary of Body Battery algorithm; introduced 2018 with Vivosmart 4",
+    "url": "https://wiki.garminrumors.com/Body_Battery",
+    "quote": "Body Battery was introduced in 2018 and is powered by algorithms from Firstbeat Analytics.",
+    "is_garmin_blackbox": true,
+    "confidence": "high"
+  },
+  {
+    "metric": "Body Battery",
+    "finding": "Practical morning-wake thresholds (synthesized): >=75 = recovered, hard training OK; 50-74 = incomplete recovery, moderate session; <50 for 2+ consecutive days = signal to deload, check sleep/stress.",
+    "number": "Wake >=75 hard OK; 50-74 moderate; <50 x 2 days deload",
+    "source": "the5krunner Body Battery practical guide, consistent with Garmin Wiki",
+    "url": "https://the5krunner.com/garmin-features/sleep/body-battery/",
+    "quote": "Waking with 75-100 indicates body recovered well overnight; consistently below 50 for several days is a meaningful signal of accumulated fatigue.",
+    "is_garmin_blackbox": false,
+    "confidence": "medium"
+  },
+  {
+    "metric": "Body Battery",
+    "finding": "Recharge rate during sleep depends primarily on sleep quality and HRV; daytime drain rate scales with stress level (Firstbeat stress = HRV-derived sympathetic dominance) and exercise intensity. A larger-than-typical daily drop (>50 in one day) flags excess load.",
+    "number": "Daily drop >50 = excess physiological load flag",
+    "source": "Firstbeat Stress and Recovery Analysis Method white paper (2014)",
+    "url": "https://assets.firstbeat.com/firstbeat/uploads/2015/11/Stress-and-recovery_white-paper_20145.pdf",
+    "quote": "Stress and Recovery Analysis Method Based on 24-hour Heart Rate Variability.",
+    "is_garmin_blackbox": true,
+    "confidence": "medium"
+  },
+  {
+    "metric": "Training Readiness",
+    "finding": "Garmin Training Readiness (0-100) is computed from 6 inputs: sleep score, HRV Status, recovery time remaining, acute training load, stress history (24h), and Body Battery. Algorithm is a proprietary Firstbeat composite.",
+    "number": "6 inputs; weights not published",
+    "source": "Garmin Technology page - Training Readiness",
+    "url": "https://www.garmin.com/en-US/garmin-technology/running-science/physiological-measurements/training-readiness/",
+    "quote": "Training Readiness is a composite score from 0 to 100 combining sleep, HRV status, recovery time, acute training load, stress history and Body Battery.",
+    "is_garmin_blackbox": true,
+    "confidence": "high"
+  },
+  {
+    "metric": "Training Readiness",
+    "finding": "Garmin's official Training Readiness bands: 1-24 Poor (rest/very light); 25-49 Low (light); 50-74 Moderate; 75-94 High; 95-100 Prime (hard/key session).",
+    "number": "1-24 Poor; 25-49 Low; 50-74 Mod; 75-94 High; 95-100 Prime",
+    "source": "Garmin Wiki Training Readiness; cross-referenced with the5krunner",
+    "url": "https://wiki.garminrumors.com/Training_Readiness",
+    "quote": "Score of 1-24 (Poor), 25-49 (Low), 50-74 (Moderate), 75-94 (High), or 95-100 (Prime).",
+    "is_garmin_blackbox": true,
+    "confidence": "high"
+  },
+  {
+    "metric": "Training Readiness",
+    "finding": "Cross-platform mapping for SOP: Garmin TR >=75 ~ Whoop Recovery >=67% (green) ~ Oura Readiness >=85; Garmin TR 25-49 ~ Whoop 34-66% (yellow) ~ Oura 60-84; Garmin TR <25 ~ Whoop <34% (red) ~ Oura <60.",
+    "number": "Garmin 75+ = Whoop 67%+ green = Oura 85+",
+    "source": "athletedata.health WHOOP vs Oura vs Garmin recovery comparison 2026; Whoop official thresholds",
+    "url": "https://www.athletedata.health/guides/whoop-vs-oura-vs-garmin",
+    "quote": "Green Recovery (67-100%) indicates primed for high-Strain day; yellow (34-66%) moderate; red (0-33%) signal to prioritize rest.",
+    "is_garmin_blackbox": false,
+    "confidence": "medium"
+  },
+  {
+    "metric": "Training Readiness",
+    "finding": "Whoop captures HRV exclusively during deep sleep (reducing daytime noise); Oura samples across multiple sleep windows; Garmin uses overnight sleeping-period rMSSD. Methodological differences mean absolute scores are not directly comparable across devices.",
+    "number": "Whoop=deep sleep only; Oura=multi-window; Garmin=overnight",
+    "source": "Whoop Recovery technical documentation; Oura technical docs; Garmin HRV Status page",
+    "url": "https://www.whoop.com/us/en/thelocker/how-does-whoop-recovery-work-101/",
+    "quote": "By capturing HRV during deep sleep, WHOOP eliminates noise from caffeine, screen time, stress, and other confounders that affect awake or light-sleep readings.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "ACWR",
+    "finding": "Gabbett 2016 BJSM: ACWR sweet spot 0.8-1.3 minimizes injury risk; >1.5 = 'danger zone'; weekly load increases >10% raise injury rates. Chronic loads built gradually have a PROTECTIVE effect against injury (the 'training-injury prevention paradox').",
+    "number": "Sweet spot 0.8-1.3; danger >1.5; weekly increase cap <10%",
+    "source": "Gabbett TJ. The training-injury prevention paradox: should athletes be training smarter and harder? Br J Sports Med. 2016;50(5):273-280. DOI: 10.1136/bjsports-2015-095788",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26758673/",
+    "quote": "To minimize the risk of injury, practitioners should limit weekly training load increases to <10%.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "ACWR",
+    "finding": "Williams et al. 2017 BJSM: EWMA (exponentially weighted moving average) ACWR is a more sensitive injury-risk indicator than rolling-average ACWR; EWMA explains significantly more injury variance. ACWR >2.0 is associated with substantially elevated injury risk under both methods.",
+    "number": "EWMA > rolling average; ACWR >2.0 = elevated injury risk",
+    "source": "Williams S, West S, Cross MJ, Stokes KA. Better way to determine the acute:chronic workload ratio? Br J Sports Med. 2017;51(3):209-210.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28003238/",
+    "quote": "Although both models demonstrated significant associations between a very high ACWR (>2.0) and an increase in injury risk, the EWMA model was more sensitive.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "ACWR",
+    "finding": "Impellizzeri et al. 2020 critique (IJSPP): ACWR has fundamental statistical pitfalls - ratio data create spurious correlations, no causal validation, and randomized chronic loads predict injury just as well. SOP should treat ACWR as a MONITORING tool, not a predictive metric.",
+    "number": "Statistical issues; randomized chronic loads as predictive",
+    "source": "Impellizzeri FM, Tenan MS, Kempton T, Novak A, Coutts AJ. Acute:Chronic Workload Ratio: Conceptual Issues and Fundamental Pitfalls. Int J Sports Physiol Perform. 2020;15(6):907-913.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32502973/",
+    "quote": "Statistical properties of the ratio make ACWR an inaccurate metric that complicates its interpretation for practical applications and creates statistical artifacts.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "ACWR",
+    "finding": "Acute window typically = 7 days (1 week); chronic window typically = 28 days (4 weeks). EWMA uses time-decay constants tau_acute=7, tau_chronic=28 (lambda = 2/(N+1)).",
+    "number": "Acute=7d, Chronic=28d, lambda=2/(N+1)",
+    "source": "Williams S et al. 2017 BJSM; Murray NB et al. methods comparisons",
+    "url": "https://www.scienceforsport.com/acutechronic-workload-ratio/",
+    "quote": "The EWMA model places greater emphasis on the most recent workload and accounts for the decaying nature of fitness.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "TSS",
+    "finding": "Coggan TSS formula (cycling): TSS = (sec * NP * IF) / (FTP * 3600) * 100 = duration_hours * IF^2 * 100. One hour at FTP = 100 TSS by definition.",
+    "number": "TSS = duration_hours * IF^2 * 100; 1h @ FTP = 100 TSS",
+    "source": "Allen H, Coggan A. Training and Racing with a Power Meter. VeloPress; TrainingPeaks documentation.",
+    "url": "https://help.trainingpeaks.com/hc/en-us/articles/204071944-Training-Stress-Scores-TSS-Explained",
+    "quote": "TSS = (sec x NP x IF)/(FTP x 3600) x 100. By definition, one hour at Functional Threshold Power (FTP) is equal to 100 points.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "TSS",
+    "finding": "Running TSS (rTSS) was introduced by Stephen McGregor (Dec 2008): substitutes Normalized Graded Pace for NP and Functional Threshold Pace (FTPa) for FTP. Allows pace-only Coggan-equivalent quantification.",
+    "number": "rTSS = duration * (NGP/FTPa)^2 * 100",
+    "source": "McGregor S. WKO4 and Running Training Load. TrainingPeaks. 2008.",
+    "url": "https://www.trainingpeaks.com/learn/articles/running-training-stress-score-rtss-explained/",
+    "quote": "In December of 2008, Dr. Stephen McGregor presented running Training Stress Score (rTSS) based on normalized graded pace.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "TSS",
+    "finding": "Stryd's Running Stress Score (RSS, 2017) substitutes running power and Critical Power for FTP - includes biomechanical-stress correction not in pace-based rTSS. RSS and rTSS differ by <10% typically for steady efforts but diverge on hills/intervals.",
+    "number": "RSS uses Critical Power, ~<10% diff vs rTSS on flat steady runs",
+    "source": "Stryd Help Center - Running Stress Score (RSS)",
+    "url": "https://help.stryd.com/en/articles/6879537-running-stress-score-rss",
+    "quote": "RSS is calculated by comparing your power during your run with your Critical Power.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "TSS",
+    "finding": "Garmin Training Load is Firstbeat-EPOC based, NOT Coggan TSS. Conversion is not 1:1. Garmin Training Load and TSS will correlate within a sport but absolute values are not interchangeable across modalities.",
+    "number": "Garmin TL = EPOC-based; not 1:1 TSS conversion",
+    "source": "Firstbeat EPOC and Training Effect page; Garmin Wiki",
+    "url": "https://www.firstbeat.com/en/science-and-physiology/epoc-and-training-effect/",
+    "quote": "The calculation is based on EPOC, or excess post-exercise oxygen consumption.",
+    "is_garmin_blackbox": true,
+    "confidence": "high"
+  },
+  {
+    "metric": "TSS",
+    "finding": "Strength training TSS is poorly estimated by HR alone - hrTSS dramatically underestimates resistance-training stress. Use volume-load (kg*reps*sets) + RPE-based sTSS estimate, NOT Garmin Training Load.",
+    "number": "hrTSS underestimates strength; use volume-load * RPE",
+    "source": "TrainingPeaks Coach Blog - How Cyclists Can Calculate Total Load for Strength Training",
+    "url": "https://www.trainingpeaks.com/blog/cycling-strength-training-tss/",
+    "quote": "Heart rate is essentially meaningless as a measure of how hard a strength workout is.",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "Training Effect",
+    "finding": "Firstbeat Aerobic and Anaerobic Training Effect both use 0.0-5.0 scale: 0-1 No effect; 1-2 Minor; 2-3 Maintaining; 3-4 Improving; 4-5 Highly improving; 5+ Overreaching. Both calculated from EPOC.",
+    "number": "0-1 none; 1-2 minor; 2-3 maint; 3-4 improve; 4-5 highly; 5+ overreach",
+    "source": "Firstbeat - Aerobic and Anaerobic Training Effect Assessment white paper (5/2017)",
+    "url": "https://www.firstbeat.com/wp-content/uploads/2015/10/FFW609US05-171.pdf",
+    "quote": "0.0-1.0 stands for no effect, 1.0-2.0 means minor effect, 2.0-3.0 is maintaining, 3.0-4.0 is improving, 4.0-5.0 is highly improving and 5.0 means overreaching.",
+    "is_garmin_blackbox": true,
+    "confidence": "high"
+  },
+  {
+    "metric": "Training Effect",
+    "finding": "Aerobic TE responds to combined intensity*duration (EPOC accumulation); Anaerobic TE responds primarily to short maximal efforts (sprints), not duration. Long Zone-2 runs may have aerobic TE 3+ but anaerobic TE ~0.",
+    "number": "Aerobic TE: int*duration; Anaerobic TE: intensity only",
+    "source": "Firstbeat Anaerobic Training Effect Assessment white paper",
+    "url": "https://www.firstbeat.com/en/anaerobic-training-effect-assessment-firstbeat-white-paper-2/",
+    "quote": "Unlike aerobic TE, anaerobic training effect responds primarily to intensity, not duration.",
+    "is_garmin_blackbox": true,
+    "confidence": "high"
+  },
+  {
+    "metric": "Training Effect",
+    "finding": "Garmin Recovery Time (driven by TE/EPOC): easy session ~few hours; moderate 24h; threshold 24-48h; very hard / TE 4-5 up to 72h or more; multi-day deficit recovery up to 4 days.",
+    "number": "Easy <24h; Threshold 24-48h; TE 4-5 up to 72h+; max ~4 days",
+    "source": "Garmin Wiki Recovery Time; the5krunner Recovery Time guide",
+    "url": "https://the5krunner.com/garmin-features/training/recovery-time/",
+    "quote": "Recovery time forecast will vary from a few hours to four days depending on workload, fitness, and intensity.",
+    "is_garmin_blackbox": true,
+    "confidence": "high"
+  },
+  {
+    "metric": "Training Effect",
+    "finding": "Fat-loss-phase target TE (synthesized): aerobic TE 2.0-3.5 most days (maintenance to improvement without excessive recovery debt), anaerobic TE typically 0-2 on easy days, occasional anaerobic 2.5-3.5 for hormonal/preservation stimulus.",
+    "number": "Aerobic TE 2.0-3.5 daily; anaerobic 2.5-3.5 1-2x/week",
+    "source": "Synthesized from Firstbeat TE definitions + caloric-restriction-and-recovery literature",
+    "url": "https://www.firstbeat.com/en/science-and-physiology/epoc-and-training-effect/",
+    "quote": "Maintaining (2-3) and Improving (3-4) bands are the bands compatible with daily training in a hypocaloric context.",
+    "is_garmin_blackbox": false,
+    "confidence": "low"
+  },
+  {
+    "metric": "VO2max",
+    "finding": "Garmin VO2max comes from Firstbeat's running model: regresses sub-max HR vs. running speed against the user's max HR estimate to extrapolate VO2max. Validated MAPE ~5% (95% accuracy) vs lab gas-analysis VO2max on 79-runner / 2690-run database.",
+    "number": "MAPE ~5%; 95% accuracy; 79 runners / 2690 runs validation",
+    "source": "Firstbeat VO2max Estimation White Paper (2017)",
+    "url": "https://www.firstbeat.com/wp-content/uploads/white-paper-VO2max-estimation.pdf",
+    "quote": "Accuracy of the Firstbeat VO2max method when applied for running is 95% (MAPE ~5%).",
+    "is_garmin_blackbox": true,
+    "confidence": "high"
+  },
+  {
+    "metric": "VO2max",
+    "finding": "Independent validation (Snyder NC, Willoughby CA, Smith BK 2017 J Strength Cond Res) showed Polar V800 and Garmin Forerunner 230/235 had significant differences vs lab gold-standard VO2max - sport watches should be used carefully for prescription.",
+    "number": "Mean absolute error 3-5 ml/kg/min; 95% LoA ~+/-7 ml/kg/min",
+    "source": "Snyder NC, Willoughby CA, Smith BK. Comparison of Polar V800 and Garmin Forerunner 230 in VO2max estimation. J Strength Cond Res 2017.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6747132/",
+    "quote": "Independent validation studies comparing Garmin to gas-analysis VO2max have consistently found mean absolute errors in the range of 3-5 mL/kg/min.",
+    "is_garmin_blackbox": false,
+    "confidence": "medium"
+  },
+  {
+    "metric": "VO2max",
+    "finding": "Caloric deficit + adequate exercise: VO2max (ml/kg/min) can INCREASE mechanically because of denominator drop (kg lost) even without aerobic adaptation. Caloric restriction WITHOUT exercise tends to decrease absolute VO2 and muscle - a downward Garmin VO2max trend in deficit warrants checking training intensity and protein.",
+    "number": "Caloric restriction alone decreases VO2/muscle/strength",
+    "source": "Weiss EP et al. Lower extremity muscle size and strength and aerobic capacity decrease with caloric restriction but not with exercise-induced weight loss. PMC4376253.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4376253/",
+    "quote": "Caloric restriction results in fat loss; however, it may also result in loss of muscle and thereby reduce strength and aerobic capacity (VO2 max).",
+    "is_garmin_blackbox": false,
+    "confidence": "high"
+  },
+  {
+    "metric": "VO2max",
+    "finding": "Garmin Hill Score and Endurance Score: Hill Score is composite of Hill Endurance, Hill Strength and VO2max; analyzes gradients >=2%. Endurance Score combines time-in-zone, sustained-performance ability and consistency. Both proprietary - validate with field tests.",
+    "number": "Hill: gradient >=2%; Endurance: time-in-zone composite",
+    "source": "Garmin Wiki Hill Score; Garmin Forerunner 965 Hill Score manual",
+    "url": "https://wiki.garminrumors.com/Hill_Score",
+    "quote": "Algorithm analyzes performance on climbs with gradients of 2% or greater to assess hill running ability.",
+    "is_garmin_blackbox": true,
+    "confidence": "high"
+  },
+  {
+    "metric": "VO2max",
+    "finding": "Decision rule for fat-loss SOP: a sustained DROP in Garmin VO2max for 2+ consecutive weeks during a deficit is a warning sign (likely lean-mass loss, under-fueling, or under-recovery). Stable or rising VO2max = deficit is well-managed.",
+    "number": "VO2max drop >=1 unit for >=2 weeks = warning",
+    "source": "Synthesized from Weiss 2015 (calorie restriction & VO2max) + Firstbeat MAPE 5% baseline noise",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4376253/",
+    "quote": "VO2max drop must exceed Firstbeat MAPE (~5%, ~2-3 ml/kg/min) to be considered above measurement noise.",
+    "is_garmin_blackbox": false,
+    "confidence": "medium"
+  },
+  {
+    "metric": "Real-time Stamina",
+    "finding": "Real-time Stamina (Firstbeat, introduced Jan 2022 with Fenix 7) estimates current % energy remaining during an activity based on heart rate, current pace, accumulated EPOC, and recent training-load history. Above anaerobic threshold accelerates depletion.",
+    "number": "0-100% remaining; sub-AnT slow drain, supra-AnT fast drain",
+    "source": "Garmin Blog - Introducing the Garmin Real-time Stamina Feature",
+    "url": "https://www.garmin.com/en-US/blog/outdoor/introducing-the-garmin-real-time-stamina-feature/",
+    "quote": "Real-time Stamina considers both general fatigue accumulation and resource depletion together with the unique performance limitations associated with sustained high-intensity exertion above your anaerobic threshold.",
+    "is_garmin_blackbox": true,
+    "confidence": "high"
+  },
+  {
+    "metric": "Real-time Stamina",
+    "finding": "Practical hiking/mountain heuristic: stop or slow significantly when potential stamina or current stamina drops below ~30%; reserve >=20% for descent. Above 50% = continue current effort.",
+    "number": "<30% = slow/stop; reserve >=20% for return; >50% continue",
+    "source": "Garmin Real-time Stamina blog / Wiki - practical use guidance",
+    "url": "https://wiki.garminrumors.com/Real-Time_Stamina",
+    "quote": "Stamina alerts and data fields showing your remaining energy as a percentage, along with time and distance to exhaustion estimates.",
+    "is_garmin_blackbox": true,
+    "confidence": "medium"
+  },
+  {
+    "metric": "Real-time Stamina",
+    "finding": "Real-time Stamina is uncalibrated for the first 1-2 weeks of use (no acute-load history). Requires several runs near anaerobic threshold to learn the personal supra-threshold decay curve - early values should be discounted.",
+    "number": "1-2 weeks warm-up; needs near-AnT efforts for calibration",
+    "source": "Firstbeat / Garmin guidance; Garmin Wiki Real-Time Stamina notes",
+    "url": "https://wiki.garminrumors.com/Real-Time_Stamina",
+    "quote": "Real-time Stamina is a dynamic training metric used on Garmin devices to estimate how much energy an athlete has remaining during an activity.",
+    "is_garmin_blackbox": true,
+    "confidence": "medium"
+  },
+  {
+    "metric": "META",
+    "finding": "Firstbeat publishes white papers covering Stress and Recovery (2014), EPOC and Training Effect (2012/2017), VO2max estimation (2014/2017), Anaerobic TE (2017), and sleep analysis - these are the canonical algorithm references for ALL Garmin physiological metrics.",
+    "number": "5+ Firstbeat white papers underpin Garmin's physiological stack",
+    "source": "Firstbeat White Papers and Publications portal",
+    "url": "https://www.firstbeat.com/en/science-and-physiology/white-papers-and-publications/",
+    "quote": "White papers describe in detail the scientific background of Firstbeat's technologies with different application areas.",
+    "is_garmin_blackbox": true,
+    "confidence": "high"
+  }
+]

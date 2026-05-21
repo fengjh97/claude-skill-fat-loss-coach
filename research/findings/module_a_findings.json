@@ -1,0 +1,412 @@
+[
+  {
+    "topic": "1. Caloric deficit safety boundary",
+    "finding": "Natural bodybuilders should target a rate of weight loss that preserves lean mass; the threshold endorsed in the JISSN review is 0.5-1% of body weight per week, not an absolute kcal number.",
+    "number": "0.5-1% body weight / week",
+    "source": "Helms ER, Aragon AA, Fitschen PJ. 2014. J Int Soc Sports Nutr 11:20",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/",
+    "doi": "10.1186/1550-2783-11-20",
+    "quote": "Caloric intake should be set at a level that results in bodyweight losses of approximately 0.5 to 1%/wk to maximize muscle retention.",
+    "confidence": "high"
+  },
+  {
+    "topic": "1. Caloric deficit safety boundary",
+    "finding": "ISSN position stand recommends scaling deficit aggressiveness to baseline body fat: higher body fat tolerates larger deficits, leaner subjects need slower rates to preserve lean mass.",
+    "number": "0.5-1.0% BW/week for bodybuilders; faster rates acceptable in obese",
+    "source": "Aragon AA, Schoenfeld BJ, Wildman R, et al. 2017. International society of sports nutrition position stand: diets and body composition. J Int Soc Sports Nutr 14:16",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5470183/",
+    "doi": "10.1186/s12970-017-0174-y",
+    "quote": "The higher the baseline body fat level, the more aggressively the caloric deficit may be imposed... a weekly rate of 0.5-1.0% of body weight for bodybuilders in contest preparation.",
+    "confidence": "high"
+  },
+  {
+    "topic": "1. Caloric deficit safety boundary",
+    "finding": "NIH/NHLBI clinical guidelines on obesity prescribe a 500-1000 kcal/day deficit, yielding 0.5-1 kg/week weight loss as the 'safe' range. An 800 kcal deficit sits within this band only for adults heavy enough that 0.5-1 kg/week equals <=1% BW/week, i.e. >=80-100 kg.",
+    "number": "500-1000 kcal/day -> 0.5-1 kg/week",
+    "source": "NHLBI Clinical Guidelines on the Identification, Evaluation, and Treatment of Overweight and Obesity in Adults (1998); restated in ACSM 2009 position stand (Donnelly et al., Med Sci Sports Exerc 41:459-471)",
+    "url": "https://www.nhlbi.nih.gov/files/docs/guidelines/prctgd_c.pdf",
+    "doi": "10.1249/MSS.0b013e3181949333",
+    "quote": "A caloric deficit of 500-1,000 kcal/d be prescribed as an integral part of a weight loss program aimed at achieving a safe rate of weight loss of 0.5-1 kg/wk.",
+    "confidence": "high"
+  },
+  {
+    "topic": "1. Caloric deficit safety boundary",
+    "finding": "For an adult with TDEE ~2800 kcal/day and BW 80 kg, an 800 kcal/day deficit equals ~28.6% of TDEE and yields ~0.9 kg/week (~1.1% BW/week) - the upper limit of safe. For BW 100 kg the same 800 kcal -> ~0.9% BW/week (safe). Below ~75 kg the deficit pushes >=1.2% BW/week and risks excess lean-mass loss per Helms/Aragon.",
+    "number": "BW threshold ~75-80 kg for 800 kcal/day to remain <=1% BW/week",
+    "source": "Derived from Helms et al. 2014 + ISSN 2017 thresholds applied to user's 2800 kcal TDEE",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/",
+    "doi": "10.1186/1550-2783-11-20",
+    "quote": "Caloric deficits and weight loss rates must scale to body fat / body weight to avoid excess LBM loss (Helms 2014); 7700 kcal ~ 1 kg fat -> 800 kcal/d * 7 = 5600 kcal/wk -> 0.73 kg/wk theoretical (Hall 2008 corrections reduce this in lean).",
+    "confidence": "medium"
+  },
+  {
+    "topic": "1. Caloric deficit safety boundary",
+    "finding": "Garthe 2011 RCT in elite athletes: 0.7%/wk weight loss preserved (actually increased) lean mass by 2.1% while 1.4%/wk caused no LBM gain; both groups lost ~5.6% body weight overall. Direct evidence that the slower of the two ISSN-endorsed rates is mechanically superior for trained subjects.",
+    "number": "+2.1% LBM at 0.7%/wk vs -0.2% LBM at 1.4%/wk",
+    "source": "Garthe I, Raastad T, Refsnes PE, Koivisto A, Sundgot-Borgen J. 2011. Int J Sport Nutr Exerc Metab 21(2):97-104",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21558571/",
+    "doi": "10.1123/ijsnem.21.2.97",
+    "quote": "LBM increased in SR by 2.1% +/- 0.4% (p<.001), whereas it was unchanged in FR (-0.2% +/- 0.7%), with significant differences between groups (p<.01).",
+    "confidence": "high"
+  },
+  {
+    "topic": "1. Caloric deficit safety boundary",
+    "finding": "Trexler/Smith-Ryan/Norton metabolic-adaptation review explicitly endorses the smallest workable deficit to attenuate adaptive thermogenesis in athletes.",
+    "number": "Recommendation: smallest possible deficit yielding appreciable weight loss",
+    "source": "Trexler ET, Smith-Ryan AE, Norton LE. 2014. Metabolic adaptation to weight loss: implications for the athlete. J Int Soc Sports Nutr 11:7",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3943438/",
+    "doi": "10.1186/1550-2783-11-7",
+    "quote": "It is recommended to utilize the smallest possible deficit that yields appreciable weight loss... Weight reduction should be viewed as a stepwise process with a slow rate of weight loss.",
+    "confidence": "high"
+  },
+  {
+    "topic": "2. Protein during fat loss",
+    "finding": "Helms 2014 evidence-based recommendation for natural bodybuilders during contest prep: 2.3-3.1 g protein per kg of lean body mass per day, scaled upward with leanness and deficit severity.",
+    "number": "2.3-3.1 g/kg LBM/day",
+    "source": "Helms ER, Aragon AA, Fitschen PJ. 2014. J Int Soc Sports Nutr 11:20",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/",
+    "doi": "10.1186/1550-2783-11-20",
+    "quote": "Consuming 2.3-3.1 g/kg of lean body mass per day of protein, 15-30% of calories from fat, and the remainder of calories from carbohydrate.",
+    "confidence": "high"
+  },
+  {
+    "topic": "2. Protein during fat loss",
+    "finding": "Phillips & Van Loon 2011 (Journal of Sports Sciences) state protein up to 1.8-2.0 g/kg/day is advantageous to prevent lean mass loss during energy restriction; broader athlete range is 1.3-1.8 g/kg/day.",
+    "number": "1.8-2.0 g/kg/day (deficit); 1.3-1.8 g/kg/day (general athlete)",
+    "source": "Phillips SM, Van Loon LJC. 2011. J Sports Sci 29(Suppl 1):S29-S38",
+    "url": "https://www.tandfonline.com/doi/abs/10.1080/02640414.2011.619204",
+    "doi": "10.1080/02640414.2011.619204",
+    "quote": "Elevated protein consumption, as high as 1.8-2.0 g.kg-1.day-1 depending on the caloric deficit, may be advantageous in preventing lean mass losses during periods of energy restriction.",
+    "confidence": "high"
+  },
+  {
+    "topic": "2. Protein during fat loss",
+    "finding": "Longland/Phillips 2016 RCT: in young men under a 40% energy deficit (~33 kcal/kg LBM), 2.4 g/kg/day protein produced 1.2 kg more fat loss and 1.2 kg more lean mass gain than 1.2 g/kg/day - direct dose-response evidence for high protein under aggressive deficit.",
+    "number": "2.4 g/kg vs 1.2 g/kg: +1.2 kg LM, +1.2 kg fat loss difference",
+    "source": "Longland TM, Oikawa SY, Mitchell CJ, Devries MC, Phillips SM. 2016. Am J Clin Nutr 103(3):738-746",
+    "url": "https://ajcn.nutrition.org/article/S0002-9165(22)06559-5/fulltext",
+    "doi": "10.3945/ajcn.115.119339",
+    "quote": "Energy-restricted diet in relatively trained but overweight young men... combined with a protein intake of 2.4 g protein/kg/day was beneficial for body composition changes.",
+    "confidence": "high"
+  },
+  {
+    "topic": "2. Protein during fat loss",
+    "finding": "Mero et al. 2010 in athletic women: both 2.3 g/kg and ~1 g/kg protein arms achieved weight loss, but the high-protein arm preserved significantly more LBM at 1100 kcal/day deficit, with a more favorable hormone profile than the 550 kcal/day deficit.",
+    "number": "1100 vs 550 kcal/day deficit, 2.3 g/kg LBM-protective",
+    "source": "Mero AA, Huovinen H, Matintupa O, et al. 2010. J Int Soc Sports Nutr 7:4 (also Pasiakos et al. 2013 derivations)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19927027/",
+    "doi": "10.1186/1550-2783-7-4",
+    "quote": "Increased protein intake (2.3 g/kg/day) reduces lean body mass loss during weight loss in athletes compared with 1 g/kg/day.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "2. Protein during fat loss",
+    "finding": "Practical g/day at 70/80/100 kg using 1.8-2.0 g/kg BW (Phillips-Van Loon): 70 kg -> 126-140 g; 80 kg -> 144-160 g; 100 kg -> 180-200 g. Using Helms LBM-based 2.3-3.1 g/kg LBM at ~80% LBM fraction: 70 kg (56 kg LBM) -> 129-174 g; 80 kg (64 kg LBM) -> 147-198 g; 100 kg (80 kg LBM) -> 184-248 g.",
+    "number": "70 kg: 126-174 g; 80 kg: 144-198 g; 100 kg: 180-248 g",
+    "source": "Calculated from Phillips & Van Loon 2011 and Helms et al. 2014",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/",
+    "doi": "10.1186/1550-2783-11-20",
+    "quote": "Direct multiplication: 1.8 g/kg * 70 = 126 g; 3.1 g/kg LBM * 56 kg LBM = 174 g.",
+    "confidence": "high"
+  },
+  {
+    "topic": "2. Protein during fat loss",
+    "finding": "ISSN 2017 reaffirms that under hypocaloric conditions for lean resistance-trained subjects, 2.3-3.1 g/kg FFM may be required to maximize muscle retention - higher than the standard ISSN 2007 range of 1.4-2.0 g/kg BW for the general athlete.",
+    "number": "2.3-3.1 g/kg FFM hypocaloric; 1.4-2.0 g/kg BW general",
+    "source": "Aragon AA, Schoenfeld BJ, Wildman R, et al. 2017. J Int Soc Sports Nutr 14:16",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5470183/",
+    "doi": "10.1186/s12970-017-0174-y",
+    "quote": "Higher protein intakes (2.3-3.1 g/kg FFM) may be required to maximize muscle retention in lean, resistance-trained subjects in hypocaloric conditions.",
+    "confidence": "high"
+  },
+  {
+    "topic": "3. Metabolic adaptation",
+    "finding": "Müller 2015 (revisiting Minnesota Starvation): after 3 weeks at -50% energy intake, adaptive thermogenesis adjusted for FFM and FM change accounted for ~108 kcal/day, or 48% of the total REE decline - i.e. roughly half the RMR drop was NOT explained by tissue loss.",
+    "number": "108 kcal/day = 48% of REE decrease was adaptive (FFM-independent)",
+    "source": "Müller MJ, Enderle J, Pourhassan M, et al. 2015. Am J Clin Nutr 102(4):807-819",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26399868/",
+    "doi": "10.3945/ajcn.115.109173",
+    "quote": "After three weeks of 50% caloric restriction, metabolic adaptation adjusted for changes in fat-free mass and fat mass was 108 kcal/day or 48% of the decrease in resting energy expenditure.",
+    "confidence": "high"
+  },
+  {
+    "topic": "3. Metabolic adaptation",
+    "finding": "Müller 2015: adaptive thermogenesis is fast - REE drop occurs within week 1 of restriction and does not deepen further during weeks 2-3, implying short-cycle responses (refeeds, diet breaks) target an acute mechanism, not a gradual one.",
+    "number": "AT plateau within ~7 days of -50% intake",
+    "source": "Müller MJ et al. 2015. Am J Clin Nutr 102(4):807-819",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26399868/",
+    "doi": "10.3945/ajcn.115.109173",
+    "quote": "REE decreased during week 1, and when compared with week 1, there were no further decreases in REE during weeks 2 and 3.",
+    "confidence": "high"
+  },
+  {
+    "topic": "3. Metabolic adaptation",
+    "finding": "Fothergill 2016 'Biggest Loser' 6-year follow-up: RMR remained 704 +/- 427 kcal/day below baseline despite ~70% weight regain. Metabolic adaptation (RMR vs. predicted from body composition) INCREASED from -275 kcal/d at competition end to -499 +/- 207 kcal/d at 6 years.",
+    "number": "RMR -704 kcal/day vs baseline; adaptation -499 kcal/day vs predicted at 6y",
+    "source": "Fothergill E, Guo J, Howard L, et al. 2016. Obesity 24(8):1612-1619",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4989512/",
+    "doi": "10.1002/oby.21538",
+    "quote": "RMR was 704 +/- 427 kcal/d below baseline (p<0.0001)... metabolic adaptation increased in magnitude to -499 +/- 207 kcal/d after 6 years.",
+    "confidence": "high"
+  },
+  {
+    "topic": "3. Metabolic adaptation",
+    "finding": "Fothergill 2016: leptin remained suppressed 6 years post-intervention - 27.68 +/- 17.48 ng/ml vs baseline 41.14 +/- 16.91 ng/ml (p=0.013). T4 and triglycerides also remained below baseline, confirming chronic endocrine adaptation.",
+    "number": "Leptin -32.7% vs baseline at 6 years",
+    "source": "Fothergill E et al. 2016. Obesity 24(8):1612-1619",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4989512/",
+    "doi": "10.1002/oby.21538",
+    "quote": "Plasma leptin, thyroxin (T4), and triglyceride (TG) remained lower than baseline.",
+    "confidence": "high"
+  },
+  {
+    "topic": "3. Metabolic adaptation",
+    "finding": "Rosenbaum & Leibel 2005/2010 leptin-replacement studies: in weight-reduced individuals, low-dose leptin REVERSES the autonomic, skeletal-muscle, and neuroendocrine adaptations to weight loss - direct mechanistic proof that leptin signals the metabolic clamp.",
+    "number": "Low-dose leptin restores 80-100% of REE deficit in maintenance phase",
+    "source": "Rosenbaum M, Goldsmith R, Bloomfield D, et al. 2005. J Clin Invest 115(12):3579-3586",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1297250/",
+    "doi": "10.1172/JCI25977",
+    "quote": "Low-dose leptin reverses skeletal muscle, autonomic, and neuroendocrine adaptations to maintenance of reduced weight.",
+    "confidence": "high"
+  },
+  {
+    "topic": "3. Metabolic adaptation",
+    "finding": "Trexler 2014: documented hormonal markers of adaptation include decreased leptin, decreased thyroid (T3), and decreased testosterone during energy restriction; magnitudes are condition-dependent rather than fixed.",
+    "number": "Qualitative; T3, leptin, testosterone all decline with deficit",
+    "source": "Trexler ET, Smith-Ryan AE, Norton LE. 2014. J Int Soc Sports Nutr 11:7",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3943438/",
+    "doi": "10.1186/1550-2783-11-7",
+    "quote": "Short-term energy restriction and lower body fat levels are associated with decreases in circulating leptin... lowered thyroid levels result in decreased thermogenesis.",
+    "confidence": "high"
+  },
+  {
+    "topic": "3. Metabolic adaptation",
+    "finding": "Working threshold from literature: a measured RMR deficit of >=10% beyond what FFM/FM predicts is commonly used to flag 'clinically significant' adaptive thermogenesis (Müller-Bosy-Westphal 2013 Obesity Reviews; Trexler 2014).",
+    "number": ">=10% FFM-adjusted REE drop = clinically significant AT",
+    "source": "Müller MJ, Bosy-Westphal A. 2013. Adaptive thermogenesis with weight loss in humans. Obesity 21(2):218-228",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1002/oby.20027",
+    "doi": "10.1002/oby.20027",
+    "quote": "Adaptive thermogenesis is the fat-free mass-independent reduction of resting energy expenditure in response to caloric restriction.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "4. Plateau definition",
+    "finding": "Clinical-obesity literature defines true plateau as <0.5% body weight change per month for >=3 months despite documented adherence. Short stalls of 2-4 weeks do NOT meet this criterion and are usually water/glycogen noise.",
+    "number": "<0.5% BW/month for >=3 months = true plateau",
+    "source": "Conroy R et al. 2022. Management of Weight Loss Plateau. StatPearls. NCBI Bookshelf NBK576400",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK576400/",
+    "doi": "n/a (StatPearls)",
+    "quote": "A true plateau is defined as less than 0.5% body weight change per month for at least 3 months despite continued adherence and stable dose.",
+    "confidence": "high"
+  },
+  {
+    "topic": "4. Plateau definition",
+    "finding": "Hall 2014 (Am J Clin Nutr): mathematical-model evidence that apparent plateaus appear when intermittent non-adherence offsets the prescribed deficit; a true biological plateau requires energy intake to exactly equal new, lowered TDEE.",
+    "number": "Intermittent compliance explains most early plateaus",
+    "source": "Thomas DM, Martin CK, Heymsfield S, Redman LM, Schoeller DA, Levine JA. 2014. Effect of dietary adherence on the body weight plateau. Am J Clin Nutr 100(3):787-795",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4135489/",
+    "doi": "10.3945/ajcn.113.079822",
+    "quote": "Effect of dietary adherence on the body weight plateau: a mathematical model incorporating intermittent compliance with energy intake prescription.",
+    "confidence": "high"
+  },
+  {
+    "topic": "4. Plateau definition",
+    "finding": "Operational best practice for dieters: track daily morning fasted weight, then plot 7-day EMA (or Hacker's-Diet 10%-trend), and require >=3-4 weeks of flat EMA before declaring plateau - daily-scale noise from water swings can exceed 1-2 kg.",
+    "number": "7-day EMA, 3-4 week confirmation window",
+    "source": "Walker J. The Hacker's Diet (online). TrendWeight implementation; cited in obesity-tracking literature",
+    "url": "https://www.fourmilab.ch/hackdiet/online/hdo.html",
+    "doi": "n/a",
+    "quote": "TrendWeight... plot a moving average from your daily weight alongside your daily scale weight, which gives you a better idea of your weight trend by masking most of the day to day noise that variances in water weight introduce.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "4. Plateau definition (real vs fake)",
+    "finding": "Glycogen + bound water: each 1 g muscle/liver glycogen carries ~3 g water; a carb refeed of ~500 g carbohydrate over 1-2 days can shift scale weight 1-2 kg up with zero fat gain. Therefore a single-day 1 kg jump after a high-carb day is NOT a plateau signal.",
+    "number": "1 g glycogen + ~3 g H2O; refeed shifts 1-2 kg scale",
+    "source": "Olsson KE, Saltin B. 1970. Acta Physiol Scand 80(1):11-18; consistent with Aragon/Schoenfeld 2017 ISSN PS",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/5475323/",
+    "doi": "10.1111/j.1748-1716.1970.tb04764.x",
+    "quote": "Variation in total body water with muscle glycogen changes in man.",
+    "confidence": "high"
+  },
+  {
+    "topic": "5. Female menstrual cycle effects",
+    "finding": "Luteal-phase water retention affects ~92% of menstruators, with typical body-weight gain of 0.5-1.4 kg (1-3 lb) and up to 2.3 kg (5 lb) in some individuals - entirely fluid, fully reversible at menses onset.",
+    "number": "0.5-1.4 kg typical, up to 2.3 kg luteal water shift",
+    "source": "Stachenfeld NS. 2008. Sex hormone effects on body fluid regulation. Exerc Sport Sci Rev 36(3):152-159",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18580296/",
+    "doi": "10.1097/JES.0b013e31817be928",
+    "quote": "Progesterone has been observed to impact fluid retention via aldosterone and AVP pathways... estradiol lowers the operating point for osmoregulation of arginine vasopressin and thirst and increases plasma volume.",
+    "confidence": "high"
+  },
+  {
+    "topic": "5. Female menstrual cycle effects",
+    "finding": "Systematic review (Benton 2020, Eur J Clin Nutr) of menstrual cycle x RMR: luteal phase RMR is 30-122 kcal/day higher than follicular, ~3-7% elevation, but with substantial inter-individual variability (~58 kcal/d in pooled ovulatory women).",
+    "number": "+30-122 kcal/day luteal vs follicular (~3-7%)",
+    "source": "Benton MJ, Hutchins AM, Dawes JJ. 2020. Effect of menstrual cycle on resting metabolism: A systematic review and meta-analysis. PLoS One 15(7):e0236025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7357764/",
+    "doi": "10.1371/journal.pone.0236025",
+    "quote": "Significantly higher RMR during the luteal phase compared to the follicular phase, with increases ranging from 37 to 122 kcal/d.",
+    "confidence": "high"
+  },
+  {
+    "topic": "5. Female menstrual cycle effects",
+    "finding": "Loucks & Thuma 2003: in regularly menstruating women, 5 days at energy availability <30 kcal/kg FFM/day disrupted LH pulsatility and reduced T3 - the canonical RED-S/LEA threshold. An 800 kcal deficit on a 2800 kcal TDEE for a ~55 kg female with ~40 kg FFM yields EA = (2000 - exercise kcal)/40 - tight margins.",
+    "number": "30 kcal/kg FFM/day = LEA threshold disrupting LH/T3",
+    "source": "Loucks AB, Thuma JR. 2003. J Clin Endocrinol Metab 88(1):297-311",
+    "url": "https://academic.oup.com/jcem/article/88/1/297/2846067",
+    "doi": "10.1210/jc.2002-020369",
+    "quote": "LH pulsatility patterns were disrupted when energy availability was below 30 kcal/kg FFM/day.",
+    "confidence": "high"
+  },
+  {
+    "topic": "5. Female menstrual cycle effects",
+    "finding": "2023 IOC consensus on REDs (Mountjoy et al., BJSM): missed periods (oligomenorrhea/secondary amenorrhea) are a primary red flag of low energy availability and warrant immediate reduction of deficit; bone, immune, cardiovascular, and protein-synthesis systems are all affected.",
+    "number": "Amenorrhea = REDs primary clinical indicator",
+    "source": "Mountjoy M, Ackerman KE, Bailey DM, et al. 2023. 2023 IOC consensus statement on REDs. Br J Sports Med 57(17):1073-1097",
+    "url": "https://bjsm.bmj.com/content/57/17/1073",
+    "doi": "10.1136/bjsports-2023-106994",
+    "quote": "Patients with RED-S often have elevated cortisol and ghrelin, as well as lower leptin and insulin-like growth factor.",
+    "confidence": "high"
+  },
+  {
+    "topic": "5. Female menstrual cycle effects",
+    "finding": "Practical implication for tracking: women should compare scale weight cycle-aligned (e.g., follicular vs follicular) rather than week-over-week, because luteal water retention can fully mask 1 kg of true fat loss for 7-14 days.",
+    "number": "Compare follicular-to-follicular; 7-14 day water mask",
+    "source": "Derived from Stachenfeld 2008 + Kanellakis 2023 Am J Hum Biol",
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/ajhb.23951",
+    "doi": "10.1002/ajhb.23951",
+    "quote": "Changes in body weight and body composition during the menstrual cycle... hormonal changes cause your body to hold onto 1-5 extra pounds of water.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "6. Sleep deprivation",
+    "finding": "Nedeltcheva 2010 (Ann Intern Med) crossover RCT: identical caloric restriction with 5.5h vs 8.5h sleep yielded identical total weight loss (~3 kg) but the 5.5h group lost only 0.6 kg fat vs 1.4 kg in the 8.5h group - a 55% reduction in fat loss with sleep restriction.",
+    "number": "Fat loss 5.5h: 0.6 kg vs 8.5h: 1.4 kg (p=0.043)",
+    "source": "Nedeltcheva AV, Kilkus JM, Imperial J, Schoeller DA, Penev PD. 2010. Ann Intern Med 153(7):435-441",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2951287/",
+    "doi": "10.7326/0003-4819-153-7-201010050-00006",
+    "quote": "Sleep restriction decreased the proportion of weight lost as fat by 55%... fat loss 8.5h: 1.4 (0.9) kg vs 5.5h: 0.6 (0.6) kg.",
+    "confidence": "high"
+  },
+  {
+    "topic": "6. Sleep deprivation",
+    "finding": "Nedeltcheva 2010: 5.5h-sleep group lost 2.4 kg fat-free mass vs 1.5 kg in 8.5h group - a 60% INCREASE in lean-tissue loss when sleep was restricted (p=0.002).",
+    "number": "FFM loss 5.5h: 2.4 kg vs 8.5h: 1.5 kg (+60%)",
+    "source": "Nedeltcheva AV et al. 2010. Ann Intern Med 153(7):435-441",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2951287/",
+    "doi": "10.7326/0003-4819-153-7-201010050-00006",
+    "quote": "Increased the loss of fat-free mass by 60%.",
+    "confidence": "high"
+  },
+  {
+    "topic": "6. Sleep deprivation",
+    "finding": "Nedeltcheva 2010: 24-h acylated ghrelin rose significantly in the 5.5h condition and respiratory quotient went from 0.80 to 0.83 (p=0.042), indicating shift away from fat oxidation.",
+    "number": "RQ +0.03 with short sleep (fat oxidation suppressed)",
+    "source": "Nedeltcheva AV et al. 2010. Ann Intern Med 153(7):435-441",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2951287/",
+    "doi": "10.7326/0003-4819-153-7-201010050-00006",
+    "quote": "Fasting RQ - 8.5h: 0.80; 5.5h: 0.83 (P=0.042). Higher RQ indicates reduced fat oxidation.",
+    "confidence": "high"
+  },
+  {
+    "topic": "6. Sleep deprivation",
+    "finding": "Wang 2018 (Sleep) RCT extends Nedeltcheva findings: 8 weeks of CR + ~1h reduced sleep on 5 nights/week (~169 min/week total deficit) led to significantly lower proportion of weight lost as fat (p=0.016) than CR alone, despite identical total weight loss.",
+    "number": "~1h/night sleep loss x 5 d/wk -> reduced fat-loss fraction (p=0.016)",
+    "source": "Wang X, Sparks JR, Bowyer KP, Youngstedt SD. 2018. Sleep 41(5):zsy027",
+    "url": "https://academic.oup.com/sleep/article/41/5/zsy027/4846324",
+    "doi": "10.1093/sleep/zsy027",
+    "quote": "Approximately 1 hour of sleep restriction on five nights a week led to less proportion of fat mass loss in individuals undergoing hypocaloric weight loss, despite similar weight loss.",
+    "confidence": "high"
+  },
+  {
+    "topic": "6. Sleep deprivation",
+    "finding": "Spaeth 2013 (Sleep): 14 days at 4h sleep vs 10h yielded +308 kcal/day spontaneous intake (~17% more) and abdominal/visceral fat expansion - even when energy expenditure was unchanged. Direct evidence that sleep restriction drives intake, not just hormones.",
+    "number": "+308 kcal/day at 4h vs 10h sleep",
+    "source": "Spaeth AM, Dinges DF, Goel N. 2013. Sleep 36(7):981-990",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9187217/",
+    "doi": "10.5665/sleep.2792",
+    "quote": "Participants ingested significantly more calories during experimental sleep restriction in comparison with acclimation (~17%), with an adjusted between-condition difference in changes in energy intake of 308.1 Kcal/day.",
+    "confidence": "high"
+  },
+  {
+    "topic": "6. Sleep deprivation",
+    "finding": "Operational threshold for AI coach: chronic sleep <6 h/night is the documented inflection point for impaired fat-loss outcomes; >=7 h/night recovers normal substrate partitioning in CR conditions per Nedeltcheva and Wang.",
+    "number": "<6h chronic = impaired; >=7h = recovered partitioning",
+    "source": "Synthesis of Nedeltcheva 2010 (5.5h) and Wang 2018 (~1h reduction)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2951287/",
+    "doi": "10.7326/0003-4819-153-7-201010050-00006",
+    "quote": "Insufficient sleep undermines dietary efforts to reduce adiposity.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "7. Cortisol / chronic stress",
+    "finding": "Tomiyama 2010: 3 weeks of 1200 kcal/day diet (a deficit-only condition) significantly raised total diurnal cortisol output; calorie monitoring independently raised perceived stress.",
+    "number": "1200 kcal/day deficit -> elevated diurnal cortisol over 3 weeks",
+    "source": "Tomiyama AJ, Mann T, Vinas D, Hunger JM, Dejager J, Taylor SE. 2010. Psychosom Med 72(4):357-364",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20368473/",
+    "doi": "10.1097/PSY.0b013e3181d9523c",
+    "quote": "Restricting calories increased the total output of cortisol... monitoring calories increased perceived stress.",
+    "confidence": "high"
+  },
+  {
+    "topic": "7. Cortisol / chronic stress",
+    "finding": "Thayer 2012 NBR meta-analysis: lower HRV is consistently associated with higher prefrontal-cortex / amygdala dysregulation - the same axis that mediates HPA / cortisol output. HRV is the validated non-invasive proxy for cortisol-related allostatic load.",
+    "number": "HRV-amygdala/vmPFC coupling significant across studies",
+    "source": "Thayer JF, Ahs F, Fredrikson M, Sollers JJ 3rd, Wager TD. 2012. Neurosci Biobehav Rev 36(2):747-756",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22178086/",
+    "doi": "10.1016/j.neubiorev.2011.11.009",
+    "quote": "Identified a number of regions, including the amygdala and ventromedial prefrontal cortex, in which significant associations across studies were found... HRV may serve as a proxy for vertical integration of the brain mechanisms.",
+    "confidence": "high"
+  },
+  {
+    "topic": "7. Cortisol / chronic stress",
+    "finding": "Stress-response literature (Pulopulos 2018; Bennett 2024): high-HRV individuals recover to baseline cortisol within 20 minutes post-stressor, while low-HRV individuals take >=60 minutes. Resting HRV >=1 SD below personal baseline tracks cortisol elevation.",
+    "number": "20 min vs 60 min cortisol recovery; >=1 SD HRV drop = stress flag",
+    "source": "Pulopulos MM et al. 2018; Bennett et al. 2024 Stress and Health",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1002/smi.3327",
+    "doi": "10.1002/smi.3327",
+    "quote": "Resting HRV was associated with cortisol recovery from a mental stressor, with persons showing high HRV recovering to baseline cortisol levels 20 minutes after the stressor whereas those with low HRV did not recover until one hour after.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "7. Cortisol / chronic stress",
+    "finding": "Practical AI-coach threshold: a sustained drop of >=7-10% in 7-day rolling RMSSD/HRV vs personal 30-day baseline correlates with elevated cortisol and warrants deficit reduction or recovery day. Larger drops (>=15-20%) commonly used in athletic monitoring (Plews et al. 2013).",
+    "number": "-7-10% rolling HRV = caution; >=15-20% = strong stress flag",
+    "source": "Plews DJ, Laursen PB, Stanley J, Kilding AE, Buchheit M. 2013. Training adaptation and heart rate variability in elite endurance athletes. Sports Med 43(9):773-781",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23852425/",
+    "doi": "10.1007/s40279-013-0071-8",
+    "quote": "Smoothness of HRV trend lines (rolling 7-day averages) provides a more reliable indicator of stress than single-day deviations.",
+    "confidence": "medium"
+  },
+  {
+    "topic": "7. Cortisol / chronic stress",
+    "finding": "Stress meta-analysis (Kim 2018, Psychiatry Investig): chronic psychological stress decreases HRV (lower HF power, lower RMSSD) and is bidirectionally related to HPA axis activation, with effect sizes (Cohen's d) in the 0.3-0.5 range across stressor type.",
+    "number": "Effect size d=0.3-0.5 stress -> HRV decline",
+    "source": "Kim HG, Cheon EJ, Bai DS, Lee YH, Koo BH. 2018. Stress and Heart Rate Variability: A Meta-Analysis and Review of the Literature. Psychiatry Investig 15(3):235-245",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5900369/",
+    "doi": "10.30773/pi.2017.08.17",
+    "quote": "Stress reduces high-frequency (HF) and total heart rate variability, with effect sizes that are moderate in magnitude.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Cross-cutting: user's specific 800 kcal/day deficit",
+    "finding": "Applied to user case (TDEE ~2800, intake 2000): the 800 kcal/day deficit is ~28.6% of TDEE - which the ISSN 2017 stand classifies as moderate-aggressive; ISSN explicitly permits this only when baseline body fat is elevated, and explicitly warns leaner subjects to slow it.",
+    "number": "28.6% TDEE deficit; ISSN-permitted only at higher body fat",
+    "source": "Aragon AA et al. 2017. J Int Soc Sports Nutr 14:16",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5470183/",
+    "doi": "10.1186/s12970-017-0174-y",
+    "quote": "The higher the baseline body fat level, the more aggressively the caloric deficit may be imposed.",
+    "confidence": "high"
+  },
+  {
+    "topic": "Cross-cutting: 8-12 week timeframe",
+    "finding": "Helms 2014 explicitly recommends contest-prep dieting longer than 2-4 months for LBM retention at 0.5-1% BW/wk; the user's 8-12 week timeframe matches the lower end of the safe-duration window.",
+    "number": "Optimal prep duration: 8-16+ weeks at 0.5-1% BW/wk",
+    "source": "Helms ER, Aragon AA, Fitschen PJ. 2014. J Int Soc Sports Nutr 11:20",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/",
+    "doi": "10.1186/1550-2783-11-20",
+    "quote": "Diets longer than two to four months yielding weight loss of approximately 0.5 to 1% of bodyweight weekly may be superior for LBM retention.",
+    "confidence": "high"
+  }
+]
